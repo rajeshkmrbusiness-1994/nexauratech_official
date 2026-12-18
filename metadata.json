@@ -1,0 +1,6 @@
+{
+  "name": "Neaxura — Software Testing & Neaxura One",
+  "description": "Full-spectrum software quality assurance, automated and manual testing services, and the Neaxura One unified testing platform.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
