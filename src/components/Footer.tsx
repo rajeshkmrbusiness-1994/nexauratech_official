@@ -1,44 +1,48 @@
+import { Instagram, Mail } from 'lucide-react';
 import { COMPANY_INFO } from '../data/siteData';
 
-export function Footer() {
+interface FooterProps {
+  onOpenPrivacy: () => void;
+}
+
+export function Footer({ onOpenPrivacy }: FooterProps) {
   const currentYear = new Date().getFullYear();
 
   return (
     <footer className="bg-[#02050B] text-slate-400 border-t border-slate-800/90">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 flex flex-col lg:flex-row lg:items-center justify-between gap-8">
-        <div className="flex flex-col sm:flex-row sm:items-center gap-4">
-          <a
-            href="#top"
-            aria-label="Nexaura Tech Home"
-            className="inline-flex items-center gap-3 shrink-0 whitespace-nowrap"
-          >
-            <span className="w-10 h-10 rounded-lg overflow-hidden bg-black flex items-center justify-center shrink-0">
-              <img
-                src={COMPANY_INFO.logo}
-                alt=""
-                aria-hidden="true"
-                referrerPolicy="no-referrer"
-                className="w-12 h-12 object-cover object-top scale-125 mix-blend-screen"
-              />
-            </span>
-            <span className="font-display text-lg font-bold tracking-tight text-white">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+        {/* Clean, balanced top row — intentionally NO logo image at the bottom */}
+        <div className="flex flex-col md:flex-row md:items-center justify-between gap-8 pb-8 border-b border-slate-800/80">
+          <div className="space-y-1.5 text-center md:text-left">
+            <a
+              href="#top"
+              className="font-display text-xl font-bold tracking-tight text-white hover:text-sky-400 transition-colors"
+            >
               {COMPANY_INFO.name}
-            </span>
-          </a>
-          <div className="text-xs text-slate-400 space-y-1 sm:pl-4 sm:border-l sm:border-slate-800">
-            <p className="text-slate-300 font-medium">
-              Manual, Automation, API &amp; Load Testing · Web &amp; Mobile App Development
+            </a>
+            <p className="text-xs sm:text-sm text-slate-400">
+              Software Testing · Website Development · Mobile App Development
             </p>
-            <p className="font-mono text-slate-400 tabular-nums">
+            <p className="font-mono text-xs text-slate-500 tabular-nums">
               GSTIN: {COMPANY_INFO.gstin}
             </p>
           </div>
-        </div>
 
-        <div className="flex flex-col sm:flex-row sm:items-center gap-6 text-xs">
-          <nav aria-label="Footer navigation" className="flex flex-wrap items-center gap-6 text-slate-300">
+          <nav
+            aria-label="Footer navigation"
+            className="flex flex-wrap items-center justify-center gap-x-7 gap-y-3 text-sm text-slate-300"
+          >
+            <a href="#top" className="hover:text-white transition-colors">
+              Home
+            </a>
+            <a href="#about" className="hover:text-white transition-colors">
+              Mission
+            </a>
             <a href="#services" className="hover:text-white transition-colors">
               Testing &amp; Dev
+            </a>
+            <a href="#workflow" className="hover:text-white transition-colors">
+              Interactive QA
             </a>
             <a href="#templates" className="hover:text-white transition-colors">
               Templates
@@ -46,17 +50,46 @@ export function Footer() {
             <a href="#contact" className="hover:text-white transition-colors">
               Contact
             </a>
-            <a
-              href={`mailto:${COMPANY_INFO.email}`}
-              className="text-blue-400 hover:text-blue-300 transition-colors"
-            >
-              {COMPANY_INFO.email}
-            </a>
           </nav>
 
-          <p className="text-slate-500">
-            &copy; {currentYear} {COMPANY_INFO.name}
+          {/* Direct Contact & Official Instagram Link */}
+          <div className="flex items-center justify-center md:justify-end gap-3">
+            <a
+              href={`mailto:${COMPANY_INFO.email}`}
+              aria-label={`Email ${COMPANY_INFO.email}`}
+              className="inline-flex items-center justify-center w-10 h-10 rounded-lg bg-[#090F1E] border border-white/[0.08] text-slate-300 hover:text-sky-400 hover:border-sky-400/50 transition-colors"
+              title={COMPANY_INFO.email}
+            >
+              <Mail className="w-4 h-4" aria-hidden="true" />
+            </a>
+            <a
+              href={COMPANY_INFO.instagramUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="Follow Nexaura Tech on Instagram"
+              className="inline-flex items-center justify-center gap-2 h-10 px-3.5 rounded-lg bg-[#090F1E] border border-white/[0.08] text-slate-200 hover:text-white hover:border-fuchsia-400/60 hover:bg-gradient-to-r hover:from-purple-600/25 hover:via-pink-600/20 hover:to-amber-500/20 transition-all text-xs font-medium whitespace-nowrap"
+            >
+              <Instagram className="w-4 h-4 text-pink-400" aria-hidden="true" />
+              <span>Instagram</span>
+            </a>
+          </div>
+        </div>
+
+        {/* Clean Centered Copyright & Privacy Bar */}
+        <div className="pt-6 flex flex-col sm:flex-row items-center justify-center gap-2 sm:gap-4 text-xs text-slate-500">
+          <p>
+            Copyright &copy; {currentYear} {COMPANY_INFO.name} · All Rights Reserved.
           </p>
+          <span aria-hidden="true" className="hidden sm:inline text-slate-700">
+            ·
+          </span>
+          <button
+            type="button"
+            onClick={onOpenPrivacy}
+            className="text-slate-400 hover:text-sky-400 underline underline-offset-4 decoration-slate-700 hover:decoration-sky-400/60 transition-colors cursor-pointer"
+          >
+            Privacy Policy
+          </button>
         </div>
       </div>
     </footer>

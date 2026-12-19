@@ -6,15 +6,19 @@
 import { useState } from 'react';
 import { Navbar } from './components/Navbar';
 import { HeroCarousel } from './components/HeroCarousel';
+import { ExpertMissionSection } from './components/ExpertMissionSection';
 import { ServicesCarouselSection } from './components/ServicesCarouselSection';
+import { InteractiveQAExplorer } from './components/InteractiveQAExplorer';
 import { TemplatesCarouselSection } from './components/TemplatesCarouselSection';
 import { ContactSection } from './components/ContactSection';
 import { Footer } from './components/Footer';
+import { PrivacyPolicyModal } from './components/PrivacyPolicyModal';
 import type { HeroSlide } from './data/siteData';
 
 export default function App() {
   const [selectedServices, setSelectedServices] = useState<string[]>([]);
   const [selectedTemplate, setSelectedTemplate] = useState<string | null>(null);
+  const [privacyOpen, setPrivacyOpen] = useState(false);
 
   const scrollToSection = (sectionId: string) => {
     const target = document.getElementById(sectionId);
@@ -62,10 +66,14 @@ export default function App() {
       <main className="flex-1">
         <HeroCarousel onSlideCta={handleHeroCta} />
 
+        <ExpertMissionSection onGetQuoteClick={() => scrollToSection('contact')} />
+
         <ServicesCarouselSection
           selectedServices={selectedServices}
           onSelectService={handleSelectService}
         />
+
+        <InteractiveQAExplorer onRequestService={handleSelectService} />
 
         <TemplatesCarouselSection
           selectedTemplateName={selectedTemplate}
@@ -77,10 +85,16 @@ export default function App() {
           onToggleService={handleToggleService}
           selectedTemplate={selectedTemplate}
           onClearTemplate={() => setSelectedTemplate(null)}
+          onOpenPrivacy={() => setPrivacyOpen(true)}
         />
       </main>
 
-      <Footer />
+      <Footer onOpenPrivacy={() => setPrivacyOpen(true)} />
+
+      <PrivacyPolicyModal
+        open={privacyOpen}
+        onClose={() => setPrivacyOpen(false)}
+      />
     </div>
   );
 }

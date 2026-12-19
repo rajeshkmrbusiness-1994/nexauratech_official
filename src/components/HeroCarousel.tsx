@@ -1,5 +1,5 @@
-import { useEffect, useState } from 'react';
-import { ArrowRight, ChevronLeft, ChevronRight } from 'lucide-react';
+import { useEffect, useState, type KeyboardEvent } from 'react';
+import { ArrowRight, ChevronLeft, ChevronRight, Pause, Play } from 'lucide-react';
 import {
   COMPANY_INFO,
   HERO_SLIDES,
@@ -13,15 +13,37 @@ interface HeroCarouselProps {
   onSlideCta: (slide: HeroSlide) => void;
 }
 
+const TOOL_MARQUEE_ITEMS = [
+  'Playwright',
+  'Cypress',
+  'Selenium',
+  'Appium',
+  'Postman',
+  'REST Assured',
+  'k6 Load',
+  'Apache JMeter',
+  'Grafana',
+  'OWASP ZAP',
+  'Burp Suite',
+  'React',
+  'Next.js',
+  'TypeScript',
+  'Flutter',
+  'React Native',
+  'iOS & Android QA',
+];
+
 export function HeroCarousel({ onSlideCta }: HeroCarouselProps) {
   const [activeIndex, setActiveIndex] = useState(0);
-  const [paused, setPaused] = useState(false);
+  const [hovered, setHovered] = useState(false);
+  const [userPaused, setUserPaused] = useState(false);
 
+  const isPaused = hovered || userPaused;
   const total = HERO_SLIDES.length;
   const activeSlide = HERO_SLIDES[activeIndex];
 
   useEffect(() => {
-    if (paused) return;
+    if (isPaused) return;
     const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     if (reducedMotion) return;
 
@@ -30,48 +52,47 @@ export function HeroCarousel({ onSlideCta }: HeroCarouselProps) {
     }, 5200);
 
     return () => window.clearInterval(timer);
-  }, [paused, total]);
+  }, [isPaused, total]);
 
   const goPrev = () => setActiveIndex((prev) => (prev - 1 + total) % total);
   const goNext = () => setActiveIndex((prev) => (prev + 1) % total);
 
+  const handleKeyDown = (e: KeyboardEvent<HTMLDivElement>) => {
+    if (e.key === 'ArrowLeft') goPrev();
+    if (e.key === 'ArrowRight') goNext();
+  };
+
   return (
-    <section
-      id="top"
-      className="bg-[#000000] text-white border-b border-slate-800/80"
-      onMouseEnter={() => setPaused(true)}
-      onMouseLeave={() => setPaused(false)}
-    >
-      {/* Grand Centered Company Logo Stage over Live 3D Tech Animation */}
-      <div className="relative overflow-hidden border-b border-slate-900 min-h-[280px] sm:min-h-[340px] lg:min-h-[370px] flex items-center justify-center">
-        {/* Continuous Three.js 3D Tech Wave & Circuit Particle Animation */}
+    <section id="top" className="bg-[#000000] text-white border-b border-slate-800/80">
+      {/* Grand Centered Company Logo Stage over Live 3D Particle Horizon */}
+      <div className="relative overflow-hidden border-b border-slate-900 min-h-[300px] sm:min-h-[360px] lg:min-h-[410px] flex items-center justify-center">
         <HeroTechBackdrop3D />
 
-        {/* Subtle radial contrast vignette keeping centered logo razor sharp */}
+        {/* Subtle outer edge vignette only — keeps live 3D waves & rings fully visible behind the transparent logo */}
         <div
           aria-hidden="true"
           className="pointer-events-none absolute inset-0"
           style={{
             background:
-              'radial-gradient(ellipse 46% 62% at 50% 48%, rgba(0, 0, 0, 0.72) 0%, rgba(0, 0, 0, 0.18) 65%, rgba(0, 0, 0, 0.85) 100%)',
+              'radial-gradient(ellipse 68% 72% at 50% 48%, rgba(56, 189, 248, 0.08) 0%, rgba(168, 85, 247, 0.05) 38%, rgba(0, 0, 0, 0.42) 72%, rgba(0, 0, 0, 0.88) 100%)',
           }}
         />
 
-        <div className="relative z-10 max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-9 sm:py-11 flex flex-col items-center text-center">
+        <div className="relative z-10 max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-12 flex flex-col items-center text-center">
           <img
             src={COMPANY_INFO.logo}
             alt="Nexaura Tech Official Logo"
             referrerPolicy="no-referrer"
-            className="h-40 sm:h-52 lg:h-60 w-auto object-contain select-none mix-blend-screen"
+            className="h-44 sm:h-56 lg:h-64 w-auto object-contain select-none drop-shadow-[0_0_32px_rgba(56,189,248,0.22)]"
           />
 
-          <p className="mt-2 text-xs sm:text-sm font-medium tracking-wide text-slate-200">
+          <p className="mt-4 text-xs sm:text-sm font-medium tracking-wide text-slate-200">
             All Types of Software Testing
-            <span aria-hidden="true" className="mx-2.5 text-sky-400/70">
+            <span aria-hidden="true" className="mx-2.5 text-sky-400/75">
               ·
             </span>
             Website Development
-            <span aria-hidden="true" className="mx-2.5 text-violet-400/70">
+            <span aria-hidden="true" className="mx-2.5 text-violet-400/75">
               ·
             </span>
             Mobile App Development
@@ -79,10 +100,16 @@ export function HeroCarousel({ onSlideCta }: HeroCarouselProps) {
         </div>
       </div>
 
-      {/* Full-Bleed 3D Tech Visual Marketing Carousel */}
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-8 pb-12 lg:pt-10 lg:pb-16">
-        <div className="relative rounded-2xl overflow-hidden border border-slate-800/90 bg-[#050811] min-h-[460px] sm:min-h-[500px] lg:min-h-[540px] flex items-end lg:items-center shadow-[0_24px_80px_-24px_rgba(37,99,235,0.3)]">
-          {/* Animated 3D CGI Slide Background */}
+      {/* Full-Bleed Software Engineering Visual Carousel */}
+      <div
+        className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-8 pb-10 lg:pt-10 lg:pb-12"
+        onMouseEnter={() => setHovered(true)}
+        onMouseLeave={() => setHovered(false)}
+        onKeyDown={handleKeyDown}
+        tabIndex={-1}
+      >
+        <div className="relative rounded-2xl overflow-hidden border border-white/[0.1] bg-[#040711] min-h-[470px] sm:min-h-[520px] lg:min-h-[560px] flex items-end lg:items-center shadow-[0_32px_90px_-30px_rgba(37,99,235,0.42)]">
+          {/* Animated Software Engineering Slide Background */}
           <div className="absolute inset-0 overflow-hidden">
             <ResilientImage
               key={activeSlide.id}
@@ -92,20 +119,20 @@ export function HeroCarousel({ onSlideCta }: HeroCarouselProps) {
               darkSurface
               className="w-full h-full object-cover object-center animate-hero-zoom"
             />
-            <div className="absolute inset-0 bg-gradient-to-r from-[#02050B]/95 via-[#02050B]/75 to-[#02050B]/20" />
-            <div className="absolute inset-0 bg-gradient-to-t from-[#02050B]/95 via-transparent to-[#02050B]/25" />
+            <div className="absolute inset-0 bg-gradient-to-r from-[#02050B]/95 via-[#02050B]/74 to-[#02050B]/18" />
+            <div className="absolute inset-0 bg-gradient-to-t from-[#02050B]/95 via-transparent to-[#02050B]/28" />
           </div>
 
           {/* Foreground Slide Copy & Actions */}
-          <div className="relative z-10 w-full p-6 sm:p-10 lg:p-14 pb-20 sm:pb-24 lg:pb-20 grid grid-cols-1 lg:grid-cols-12 gap-8 items-end">
-            <div className="lg:col-span-7">
+          <div className="relative z-10 w-full p-6 sm:p-10 lg:p-14 pb-24 sm:pb-24 lg:pb-24 grid grid-cols-1 lg:grid-cols-12 gap-8 items-end">
+            <div key={`copy-${activeSlide.id}`} className="lg:col-span-7 animate-hero-text">
               <p className="text-xs sm:text-sm font-medium text-sky-400 tracking-wide mb-3.5">
                 {activeSlide.eyebrow}
               </p>
 
               <h1
                 className="font-display font-bold tracking-tight text-white leading-[1.06] text-balance max-w-2xl"
-                style={{ fontSize: 'clamp(2rem, 3.9vw, 3.45rem)' }}
+                style={{ fontSize: 'clamp(2rem, 3.9vw, 3.5rem)' }}
               >
                 {activeSlide.headline}
               </h1>
@@ -114,11 +141,11 @@ export function HeroCarousel({ onSlideCta }: HeroCarouselProps) {
                 {activeSlide.subheadline}
               </p>
 
-              <div className="mt-7 flex flex-wrap items-center gap-4">
+              <div className="mt-7 flex flex-wrap items-center gap-3.5">
                 <button
                   type="button"
                   onClick={() => onSlideCta(activeSlide)}
-                  className="inline-flex items-center justify-center gap-2 min-h-12 px-6 py-3 text-sm font-semibold text-white bg-blue-600 hover:bg-blue-500 rounded-md transition-colors duration-150 ease-settle whitespace-nowrap shrink-0 cursor-pointer"
+                  className="inline-flex items-center justify-center gap-2 min-h-12 px-6 py-3 text-sm font-semibold text-white bg-gradient-to-r from-blue-600 to-indigo-600 hover:from-sky-500 hover:to-blue-600 rounded-md shadow-[0_0_28px_-6px_rgba(56,189,248,0.55)] transition-all duration-150 ease-settle whitespace-nowrap shrink-0 cursor-pointer"
                 >
                   <span>{activeSlide.ctaLabel}</span>
                   <ArrowRight className="w-4 h-4" aria-hidden="true" />
@@ -129,7 +156,7 @@ export function HeroCarousel({ onSlideCta }: HeroCarouselProps) {
                     type="button"
                     onClick={goPrev}
                     aria-label="Previous slide"
-                    className="inline-flex items-center justify-center w-11 h-11 rounded-md bg-slate-950/85 hover:bg-slate-900 text-white border border-slate-700/90 transition-colors cursor-pointer"
+                    className="inline-flex items-center justify-center w-11 h-11 rounded-md bg-slate-950/75 backdrop-blur-md hover:bg-slate-900 text-white border border-white/15 transition-colors cursor-pointer"
                   >
                     <ChevronLeft className="w-5 h-5" aria-hidden="true" />
                   </button>
@@ -137,17 +164,33 @@ export function HeroCarousel({ onSlideCta }: HeroCarouselProps) {
                     type="button"
                     onClick={goNext}
                     aria-label="Next slide"
-                    className="inline-flex items-center justify-center w-11 h-11 rounded-md bg-slate-950/85 hover:bg-slate-900 text-white border border-slate-700/90 transition-colors cursor-pointer"
+                    className="inline-flex items-center justify-center w-11 h-11 rounded-md bg-slate-950/75 backdrop-blur-md hover:bg-slate-900 text-white border border-white/15 transition-colors cursor-pointer"
                   >
                     <ChevronRight className="w-5 h-5" aria-hidden="true" />
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => setUserPaused((p) => !p)}
+                    aria-label={userPaused ? 'Resume slide rotation' : 'Pause slide rotation'}
+                    aria-pressed={userPaused}
+                    className="inline-flex items-center justify-center w-11 h-11 rounded-md bg-slate-950/75 backdrop-blur-md hover:bg-slate-900 text-slate-200 hover:text-white border border-white/15 transition-colors cursor-pointer"
+                  >
+                    {userPaused ? (
+                      <Play className="w-4 h-4" aria-hidden="true" />
+                    ) : (
+                      <Pause className="w-4 h-4" aria-hidden="true" />
+                    )}
                   </button>
                 </div>
               </div>
             </div>
 
             <div className="lg:col-span-5 flex lg:justify-end">
-              <div className="bg-[#050914]/90 border border-slate-700/80 rounded-xl px-5 py-4 max-w-[260px]">
-                <p className="font-mono text-2xl sm:text-3xl font-semibold text-white tabular-nums">
+              <div
+                key={`stat-${activeSlide.id}`}
+                className="animate-hero-text bg-[#040814]/82 backdrop-blur-xl border border-white/[0.12] rounded-xl px-5 py-4 max-w-[270px]"
+              >
+                <p className="font-display text-2xl sm:text-3xl font-bold text-white tracking-tight">
                   {activeSlide.statValue}
                 </p>
                 <p className="mt-1 text-xs text-slate-300 leading-snug">
@@ -157,16 +200,18 @@ export function HeroCarousel({ onSlideCta }: HeroCarouselProps) {
             </div>
           </div>
 
-          {/* Bottom Interactive Slide Tabs with live progress bar */}
-          <div className="absolute bottom-0 inset-x-0 z-10 border-t border-slate-800/90 bg-[#02050B]/92">
-            {!paused && (
-              <div
-                key={`prog-${activeSlide.id}`}
-                aria-hidden="true"
-                className="h-[2px] w-full bg-gradient-to-r from-sky-400 via-blue-500 to-violet-500 animate-slide-progress"
-              />
-            )}
-            <div className="px-4 sm:px-8 py-3 flex items-center justify-between gap-4 overflow-x-auto">
+          {/* Bottom Interactive Slide Tabs with live progress rail */}
+          <div className="absolute bottom-0 inset-x-0 z-10 border-t border-white/[0.08] bg-[#02050B]/88 backdrop-blur-xl">
+            <div className="h-[2px] w-full bg-slate-900 overflow-hidden">
+              {!isPaused && (
+                <div
+                  key={`prog-${activeSlide.id}`}
+                  aria-hidden="true"
+                  className="h-full w-full bg-gradient-to-r from-sky-400 via-blue-500 to-violet-500 animate-slide-progress"
+                />
+              )}
+            </div>
+            <div className="px-4 sm:px-8 py-3 flex items-center justify-between gap-4 overflow-x-auto [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
               <div
                 className="flex items-center gap-2 sm:gap-3"
                 role="tablist"
@@ -183,7 +228,7 @@ export function HeroCarousel({ onSlideCta }: HeroCarouselProps) {
                       onClick={() => setActiveIndex(idx)}
                       className={`min-h-9 px-3.5 py-1.5 text-xs font-medium rounded-md transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
                         isActive
-                          ? 'bg-blue-600 text-white'
+                          ? 'bg-blue-600 text-white shadow-[0_0_20px_-6px_rgba(56,189,248,0.65)]'
                           : 'text-slate-400 hover:text-white'
                       }`}
                     >
@@ -210,6 +255,23 @@ export function HeroCarousel({ onSlideCta }: HeroCarouselProps) {
               </p>
               <p className="text-xs sm:text-sm text-slate-400">{item.label}</p>
             </div>
+          ))}
+        </div>
+      </div>
+
+      {/* Smooth Engineering Stack Marquee Strip (real tools only, pauses on hover) */}
+      <div className="border-t border-slate-900/90 bg-[#03060E] py-4 overflow-hidden select-none">
+        <div className="animate-marquee flex items-center gap-10">
+          {[...TOOL_MARQUEE_ITEMS, ...TOOL_MARQUEE_ITEMS].map((tool, index) => (
+            <span
+              key={`${tool}-${index}`}
+              className="text-xs sm:text-sm font-medium text-slate-400 whitespace-nowrap shrink-0 flex items-center gap-10"
+            >
+              <span>{tool}</span>
+              <span aria-hidden="true" className="text-slate-700">
+                ·
+              </span>
+            </span>
           ))}
         </div>
       </div>

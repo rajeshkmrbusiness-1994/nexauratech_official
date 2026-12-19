@@ -26,6 +26,7 @@ export interface ServiceSlideItem {
   focusLabel: string;
   image: string;
   imageAlt: string;
+  deliverables: string[];
 }
 
 export interface BusinessTemplate {
@@ -48,7 +49,10 @@ export const COMPANY_INFO = {
   name: 'Nexaura Tech',
   gstin: '33CIQPR2748E1ZZ',
   email: 'info@nexauratech.in',
-  logo: '/assets/aistudio/file_000000005080821195bdcaf853c09e63_4bf4d4c6.png',
+  instagramUrl:
+    'https://www.instagram.com/nexauratech.official?evlk=MXhnMjl6eWJwdzBmdw==',
+  instagramHandle: '@nexauratech.official',
+  logo: '/assets/aistudio/nexaura_logo_transparent.png',
 } as const;
 
 export const ASSETS = {
@@ -60,11 +64,53 @@ export const ASSETS = {
   swSecurityMobileQa: '/src/assets/images/sw_security_mobile_qa_1797614049877.jpg',
   swWebDev: '/src/assets/images/sw_web_development_1797614175021.jpg',
   swMobileDev: '/src/assets/images/tech3d_mobile_dev_1797612708668.jpg',
+  // Brand studio banner, Mission emblem & 3-panel engineering gallery
+  expertBanner: '/src/assets/images/nexaura_expert_banner_1797656853152.jpg',
+  missionShield: '/src/assets/images/nexaura_mission_shield_1797656852408.jpg',
+  galleryCloud: '/src/assets/images/nexaura_cloud_streams_1797656853815.jpg',
+  galleryCollab: '/src/assets/images/nexaura_studio_collab_1797656855123.jpg',
+  galleryDevices: '/src/assets/images/nexaura_web_mobile_desk_1797656855689.jpg',
   // Business template showcases
   tplCommerce: '/src/assets/images/tpl_commerce_store_1797611333662.jpg',
   tplHealthcare: '/src/assets/images/tpl_healthcare_clinic_1797611333037.jpg',
   tplRealEstate: '/src/assets/images/tpl_real_estate_arch_1797611332453.jpg',
 } as const;
+
+export interface StudioGalleryItem {
+  id: string;
+  label: string;
+  title: string;
+  caption: string;
+  image: string;
+  alt: string;
+}
+
+export const STUDIO_GALLERY_ITEMS: StudioGalleryItem[] = [
+  {
+    id: 'gallery-infra',
+    label: 'Performance & APIs',
+    title: 'Built for Peak Traffic & Scale',
+    caption: 'High-throughput API validation and load profiling so applications stay steady under real demand.',
+    image: ASSETS.galleryCloud,
+    alt: 'Minimalist glass corridor with glowing cyan and violet optical fiber light streams representing cloud software APIs and scalability',
+  },
+  {
+    id: 'gallery-collab',
+    label: 'Engineering & QA Craft',
+    title: 'Precision Reviews on Every Release',
+    caption: 'Dedicated testers and developers collaborating side-by-side over code, edge cases, and user flows.',
+    image: ASSETS.galleryCollab,
+    alt: 'Two software engineers collaborating over dual monitors showing dark-mode code editors and modern web interfaces',
+  },
+  {
+    id: 'gallery-devices',
+    label: 'Web & Mobile Design',
+    title: 'Seamless Across Every Screen',
+    caption: 'Responsive business websites and mobile apps crafted for clarity across laptop, tablet, and phone.',
+    image: ASSETS.galleryDevices,
+    alt: 'Minimalist dark developer desk with laptop, tablet, and smartphone displaying matching modern web and mobile app interfaces',
+  },
+];
 
 export const HERO_SLIDES: HeroSlide[] = [
   {
@@ -141,6 +187,12 @@ export const SERVICE_ITEMS: ServiceSlideItem[] = [
     focusLabel: 'End-to-End QA',
     image: ASSETS.swManualQa,
     imageAlt: 'Laptop and mobile app screens surrounded by floating QA test pass checkmarks and bug inspection cards',
+    deliverables: [
+      'Structured test cases & regression checklists',
+      'Reproducible bug reports with steps & screenshots',
+      'Cross-browser, usability & edge-case walkthroughs',
+      'Pre-release sign-off verification summary',
+    ],
   },
   {
     id: 'automation-testing',
@@ -153,6 +205,12 @@ export const SERVICE_ITEMS: ServiceSlideItem[] = [
     focusLabel: 'CI/CD Ready',
     image: ASSETS.swAutomation,
     imageAlt: 'Automated test runner interface showing passing login, database, API, and checkout checks across Chrome, Firefox, and Safari',
+    deliverables: [
+      'Reusable Page Object automation architecture',
+      'Critical user-journey UI & regression test suites',
+      'CI/CD pipeline integration with HTML test reports',
+      'Flaky-test stabilization & team handover docs',
+    ],
   },
   {
     id: 'api-testing',
@@ -165,6 +223,12 @@ export const SERVICE_ITEMS: ServiceSlideItem[] = [
     focusLabel: 'Contract & Auth',
     image: ASSETS.swApiTesting,
     imageAlt: 'REST API client sending JSON request and receiving 200 OK payload connected to web browser and mobile app screens',
+    deliverables: [
+      'Automated Postman / REST Assured collections',
+      'JSON schema, status code & boundary validations',
+      'Auth token, role permission & negative-case tests',
+      'CI-ready Newman reports for every build',
+    ],
   },
   {
     id: 'load-testing',
@@ -177,6 +241,12 @@ export const SERVICE_ITEMS: ServiceSlideItem[] = [
     focusLabel: 'High Concurrency',
     image: ASSETS.swLoadTesting,
     imageAlt: 'Performance stress testing dashboard displaying 10,000 concurrent users, latency graphs, and peak requests per second',
+    deliverables: [
+      'Load, spike, stress & endurance test scripts',
+      'P95 / P99 latency, error-rate & throughput analysis',
+      'Bottleneck summary across APIs & database calls',
+      'Actionable capacity recommendations before launch',
+    ],
   },
   {
     id: 'security-mobile-qa',
@@ -189,6 +259,12 @@ export const SERVICE_ITEMS: ServiceSlideItem[] = [
     focusLabel: 'Audit Certified',
     image: ASSETS.swSecurityMobileQa,
     imageAlt: 'iPhone, Android smartphone, and tablet beside a verified software security audit checklist glass panel',
+    deliverables: [
+      'OWASP Top 10 security check & header audit',
+      'Physical iOS & Android screen, gesture & network QA',
+      'Payment, OTP & permission flow verification',
+      'Prioritized risk report with remediation guidance',
+    ],
   },
   {
     id: 'website-development',
@@ -201,6 +277,12 @@ export const SERVICE_ITEMS: ServiceSlideItem[] = [
     focusLabel: 'Responsive & SEO',
     image: ASSETS.swWebDev,
     imageAlt: 'Curved desktop monitor showcasing responsive website layout paired with React code window and tablet preview',
+    deliverables: [
+      'Custom responsive UI for desktop, tablet & mobile',
+      'SEO-friendly structure, meta tags & clean forms',
+      'Custom builds or tailored readymade templates',
+      'Cross-browser & functional QA verification',
+    ],
   },
   {
     id: 'mobile-app-development',
@@ -213,6 +295,12 @@ export const SERVICE_ITEMS: ServiceSlideItem[] = [
     focusLabel: 'iOS & Android',
     image: ASSETS.swMobileDev,
     imageAlt: 'Floating smartphones surrounded by dark frosted glass mobile application UI cards',
+    deliverables: [
+      'Unified iOS & Android app architecture & UI',
+      'Backend API integration, auth & push notifications',
+      'Admin panel setup for managing orders & users',
+      'Device lab QA & app-store readiness checks',
+    ],
   },
 ];
 

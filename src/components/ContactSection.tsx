@@ -4,18 +4,21 @@ import {
   Check,
   CheckCircle2,
   Copy,
+  Instagram,
   Mail,
   Send,
   ShieldCheck,
   X,
 } from 'lucide-react';
 import { COMPANY_INFO } from '../data/siteData';
+import { handleSpotlightMove } from '../utils/spotlight';
 
 interface ContactSectionProps {
   selectedServices: string[];
   onToggleService: (service: string) => void;
   selectedTemplate: string | null;
   onClearTemplate: () => void;
+  onOpenPrivacy: () => void;
 }
 
 const SERVICE_OPTIONS = [
@@ -50,6 +53,7 @@ export function ContactSection({
   onToggleService,
   selectedTemplate,
   onClearTemplate,
+  onOpenPrivacy,
 }: ContactSectionProps) {
   const [values, setValues] = useState<FormValues>({
     name: '',
@@ -111,7 +115,7 @@ export function ContactSection({
   return (
     <section
       id="contact"
-      className="relative py-18 lg:py-24 bg-[#050811] text-slate-100 overflow-hidden"
+      className="relative py-18 lg:py-24 bg-[#040710] bg-tech-grid text-slate-100 overflow-hidden"
     >
       {/* Subtle brand cyan-to-violet ambient glow */}
       <div
@@ -206,21 +210,27 @@ export function ContactSection({
                 </p>
               </div>
 
-              <div className="grid grid-cols-2 gap-4 pt-4 border-t border-slate-800/90 text-sm">
-                <div>
-                  <p className="text-xs text-slate-400">Engagement</p>
-                  <p className="mt-0.5 font-medium text-white">Flexible QA &amp; Build Models</p>
-                </div>
-                <div>
-                  <p className="text-xs text-slate-400">Consultation</p>
-                  <p className="mt-0.5 font-medium text-white">Free Scope Discussion</p>
-                </div>
+              <div className="pt-4 border-t border-slate-800/90">
+                <p className="text-xs font-medium text-slate-400">Follow Us</p>
+                <a
+                  href={COMPANY_INFO.instagramUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="mt-2 inline-flex items-center gap-2.5 min-h-10 px-4 py-2 rounded-lg bg-[#0B1120] border border-white/[0.1] text-sm font-medium text-slate-100 hover:text-white hover:border-pink-400/60 hover:bg-gradient-to-r hover:from-purple-600/20 hover:via-pink-600/15 hover:to-amber-500/15 transition-all"
+                >
+                  <Instagram className="w-4 h-4 text-pink-400" aria-hidden="true" />
+                  <span>{COMPANY_INFO.instagramHandle}</span>
+                </a>
               </div>
             </div>
           </div>
 
           {/* Right column: Sleek Dark Obsidian Validated Contact Form */}
-          <div className="lg:col-span-7 bg-[#0B1120] border border-slate-800 rounded-2xl p-6 sm:p-9 shadow-[0_24px_64px_-24px_rgba(37,99,235,0.25)]">
+          <div
+            onPointerMove={handleSpotlightMove}
+            className="spotlight-card spotlight-border lg:col-span-7 bg-[#090F1E]/95 backdrop-blur-xl border border-white/[0.08] rounded-2xl p-6 sm:p-9 shadow-[0_32px_80px_-28px_rgba(37,99,235,0.38)]"
+          >
+            <div className="relative z-10">
             {submittedRef ? (
               <div role="status" aria-live="polite" className="space-y-5">
                 <div className="flex items-start gap-3.5">
@@ -432,15 +442,29 @@ export function ContactSection({
                   )}
                 </div>
 
-                <button
-                  type="submit"
-                  className="w-full sm:w-auto inline-flex items-center justify-center gap-2 min-h-12 px-7 py-3 text-sm font-semibold text-white bg-blue-600 hover:bg-blue-500 rounded-md transition-colors cursor-pointer whitespace-nowrap"
-                >
-                  <Send className="w-4 h-4" aria-hidden="true" />
-                  <span>Send Inquiry</span>
-                </button>
+                <div className="flex flex-col sm:flex-row sm:items-center gap-3 sm:gap-5">
+                  <button
+                    type="submit"
+                    className="w-full sm:w-auto inline-flex items-center justify-center gap-2 min-h-12 px-7 py-3 text-sm font-semibold text-white bg-gradient-to-r from-blue-600 to-indigo-600 hover:from-sky-500 hover:to-blue-600 rounded-md shadow-[0_0_28px_-6px_rgba(56,189,248,0.55)] transition-all cursor-pointer whitespace-nowrap"
+                  >
+                    <Send className="w-4 h-4" aria-hidden="true" />
+                    <span>Send Inquiry</span>
+                  </button>
+                  <p className="text-xs text-slate-400">
+                    By submitting, you agree to our{' '}
+                    <button
+                      type="button"
+                      onClick={onOpenPrivacy}
+                      className="text-sky-400 hover:text-sky-300 underline underline-offset-2 cursor-pointer"
+                    >
+                      Privacy Policy
+                    </button>
+                    .
+                  </p>
+                </div>
               </form>
             )}
+            </div>
           </div>
         </div>
       </div>

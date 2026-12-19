@@ -15,6 +15,7 @@ import {
   type BusinessTemplate,
   type TemplateCategory,
 } from '../data/siteData';
+import { handleSpotlightMove } from '../utils/spotlight';
 import { ResilientImage } from './ResilientImage';
 
 interface TemplatesCarouselSectionProps {
@@ -155,9 +156,10 @@ export function TemplatesCarouselSection({
             return (
               <article
                 key={tpl.id}
-                className="group snap-start shrink-0 w-[88vw] sm:w-[410px] lg:w-[430px] bg-[#10172A] border border-slate-800 rounded-2xl overflow-hidden flex flex-col justify-between hover:border-blue-500/75 transition-all duration-200 hover:-translate-y-1"
+                onPointerMove={handleSpotlightMove}
+                className="spotlight-card spotlight-border group snap-start shrink-0 w-[88vw] sm:w-[410px] lg:w-[430px] bg-[#0E1528] border border-white/[0.08] rounded-2xl flex flex-col justify-between transition-transform duration-200 ease-settle hover:-translate-y-1.5"
               >
-                <div>
+                <div className="relative z-10">
                   {/* Realistic Desktop Browser + Floating Mobile Phone Dual-Mockup Stage */}
                   <div className="relative p-5 pb-7 bg-gradient-to-br from-[#0B1224] via-[#111B33] to-[#0A0F1D] border-b border-slate-800/90 overflow-hidden">
                     {/* Subtle brand accent top-right glow */}
@@ -262,7 +264,7 @@ export function TemplatesCarouselSection({
                 </div>
 
                 {/* Actions */}
-                <div className="px-6 pb-6 pt-3 flex items-center gap-3">
+                <div className="relative z-10 px-6 pb-6 pt-3 flex items-center gap-3">
                   <button
                     type="button"
                     onClick={() => openPreview(tpl)}
@@ -306,11 +308,11 @@ export function TemplatesCarouselSection({
           role="dialog"
           aria-modal="true"
           aria-labelledby="template-preview-title"
-          className="fixed inset-0 z-50 bg-black/80 flex items-center justify-center p-4 sm:p-6 overflow-y-auto"
+          className="fixed inset-0 z-50 bg-black/82 backdrop-blur-sm flex items-center justify-center p-4 sm:p-6 overflow-y-auto"
           onClick={() => setPreviewTemplate(null)}
         >
           <div
-            className="w-full max-w-5xl bg-white text-slate-900 rounded-2xl border border-slate-700 overflow-hidden shadow-2xl my-auto"
+            className="animate-modal-rise w-full max-w-5xl bg-white text-slate-900 rounded-2xl border border-white/15 overflow-hidden shadow-2xl my-auto"
             onClick={(e) => e.stopPropagation()}
           >
             {/* Top Interactive Controls Bar */}
