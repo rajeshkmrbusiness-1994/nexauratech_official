@@ -73,7 +73,7 @@ export function TemplatesCarouselSection({
   return (
     <section
       id="templates"
-      className="py-18 lg:py-24 bg-[#0A0F1D] text-white border-b border-slate-800/90"
+      className="py-18 lg:py-24 bg-[#080D1C] bg-aura-mesh text-white border-b border-indigo-500/20"
     >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Header + Category Filters + Carousel Controls */}
@@ -111,9 +111,9 @@ export function TemplatesCarouselSection({
                         trackRef.current.scrollTo({ left: 0, behavior: 'smooth' });
                       }
                     }}
-                    className={`min-h-9 px-3 py-1.5 text-xs font-medium rounded-md transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
+                    className={`min-h-9 px-3 py-1.5 text-xs font-medium rounded-md transition-all whitespace-nowrap shrink-0 cursor-pointer ${
                       active
-                        ? 'bg-blue-600 text-white'
+                        ? 'bg-gradient-to-r from-sky-500 via-blue-600 to-violet-600 text-white shadow-[0_0_20px_-4px_rgba(168,85,247,0.6)]'
                         : 'text-slate-300 hover:text-white'
                     }`}
                   >
@@ -160,12 +160,19 @@ export function TemplatesCarouselSection({
                 className="spotlight-card spotlight-border group snap-start shrink-0 w-[88vw] sm:w-[410px] lg:w-[430px] bg-[#0E1528] border border-white/[0.08] rounded-2xl flex flex-col justify-between transition-transform duration-200 ease-settle hover:-translate-y-1.5"
               >
                 <div className="relative z-10">
+                  <div
+                    aria-hidden="true"
+                    className="h-[3px] w-full"
+                    style={{
+                      background: `linear-gradient(90deg, ${tpl.accentHex}, #38bdf8, #a855f7)`,
+                    }}
+                  />
                   {/* Realistic Desktop Browser + Floating Mobile Phone Dual-Mockup Stage */}
                   <div className="relative p-5 pb-7 bg-gradient-to-br from-[#0B1224] via-[#111B33] to-[#0A0F1D] border-b border-slate-800/90 overflow-hidden">
-                    {/* Subtle brand accent top-right glow */}
+                    {/* Vibrant brand accent top-right glow */}
                     <div
                       aria-hidden="true"
-                      className="pointer-events-none absolute -top-12 -right-12 w-44 h-44 rounded-full opacity-25 blur-2xl"
+                      className="pointer-events-none absolute -top-12 -right-12 w-52 h-52 rounded-full opacity-45 blur-2xl"
                       style={{ backgroundColor: tpl.accentHex }}
                     />
 

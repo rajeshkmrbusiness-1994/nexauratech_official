@@ -9,14 +9,18 @@ export function Footer({ onOpenPrivacy }: FooterProps) {
   const currentYear = new Date().getFullYear();
 
   return (
-    <footer className="bg-[#02050B] text-slate-400 border-t border-slate-800/90">
+    <footer className="relative bg-[#02050B] text-slate-400">
+      <div
+        aria-hidden="true"
+        className="h-[2px] w-full bg-gradient-to-r from-sky-500 via-indigo-500 via-violet-500 to-fuchsia-500 opacity-75"
+      />
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
         {/* Clean, balanced top row — intentionally NO logo image at the bottom */}
         <div className="flex flex-col md:flex-row md:items-center justify-between gap-8 pb-8 border-b border-slate-800/80">
           <div className="space-y-1.5 text-center md:text-left">
             <a
               href="#top"
-              className="font-display text-xl font-bold tracking-tight text-white hover:text-sky-400 transition-colors"
+              className="font-display text-xl font-bold tracking-tight text-nexaura-gradient hover:opacity-90 transition-opacity"
             >
               {COMPANY_INFO.name}
             </a>

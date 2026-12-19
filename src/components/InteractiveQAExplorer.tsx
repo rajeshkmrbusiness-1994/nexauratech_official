@@ -208,7 +208,7 @@ export function InteractiveQAExplorer({ onRequestService }: InteractiveQAExplore
         className="pointer-events-none absolute inset-0"
         style={{
           background:
-            'radial-gradient(ellipse 52% 45% at 50% 0%, rgba(56, 189, 248, 0.1), rgba(168, 85, 247, 0.05) 45%, transparent 78%)',
+            'radial-gradient(ellipse 48% 45% at 15% 15%, rgba(56, 189, 248, 0.16), transparent 68%), radial-gradient(ellipse 48% 45% at 88% 18%, rgba(168, 85, 247, 0.18), transparent 68%), radial-gradient(ellipse 42% 38% at 50% 95%, rgba(236, 72, 153, 0.12), transparent 72%)',
         }}
       />
 
@@ -244,7 +244,7 @@ export function InteractiveQAExplorer({ onRequestService }: InteractiveQAExplore
                   onClick={() => setActiveTab(tab.id)}
                   className={`inline-flex items-center gap-2 min-h-10 px-3.5 py-2 text-xs sm:text-sm font-medium rounded-lg transition-all whitespace-nowrap shrink-0 cursor-pointer ${
                     isActive
-                      ? 'bg-gradient-to-r from-blue-600 to-indigo-600 text-white shadow-[0_0_20px_-6px_rgba(56,189,248,0.55)]'
+                      ? 'bg-gradient-to-r from-sky-500 via-blue-600 to-violet-600 text-white shadow-[0_0_24px_-4px_rgba(168,85,247,0.65)]'
                       : 'text-slate-300 hover:text-white'
                   }`}
                 >
@@ -647,7 +647,7 @@ export function InteractiveQAExplorer({ onRequestService }: InteractiveQAExplore
               <button
                 type="button"
                 onClick={() => onRequestService(ctaService)}
-                className="inline-flex items-center justify-center gap-2 min-h-11 px-5 py-2.5 text-sm font-semibold text-white bg-gradient-to-r from-blue-600 to-indigo-600 hover:from-sky-500 hover:to-blue-600 rounded-md transition-all cursor-pointer whitespace-nowrap shrink-0"
+                className="inline-flex items-center justify-center gap-2 min-h-11 px-5 py-2.5 text-sm font-semibold text-white bg-gradient-to-r from-sky-500 via-blue-600 to-violet-600 hover:from-sky-400 hover:via-blue-500 hover:to-fuchsia-500 rounded-md shadow-[0_0_26px_-6px_rgba(168,85,247,0.6)] transition-all cursor-pointer whitespace-nowrap shrink-0"
               >
                 <span>Add {ctaService} to Quote</span>
                 <ArrowRight className="w-4 h-4" aria-hidden="true" />

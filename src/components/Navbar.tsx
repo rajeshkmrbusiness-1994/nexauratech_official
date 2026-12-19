@@ -63,7 +63,7 @@ export function Navbar({ onContactClick }: NavbarProps) {
               <span>{item.label}</span>
               <span
                 aria-hidden="true"
-                className="pointer-events-none absolute left-0 right-0 -bottom-0.5 h-[2px] origin-left scale-x-0 bg-gradient-to-r from-sky-400 to-violet-400 transition-transform duration-200 ease-settle group-hover:scale-x-100"
+                className="pointer-events-none absolute left-0 right-0 -bottom-0.5 h-[2px] origin-left scale-x-0 bg-gradient-to-r from-sky-400 via-violet-400 to-fuchsia-400 transition-transform duration-200 ease-settle group-hover:scale-x-100"
               />
             </a>
           ))}
@@ -86,7 +86,7 @@ export function Navbar({ onContactClick }: NavbarProps) {
           <button
             type="button"
             onClick={onContactClick}
-            className="inline-flex items-center justify-center gap-1.5 min-h-10 px-4 py-2 text-sm font-medium text-white bg-gradient-to-r from-blue-600 to-indigo-600 hover:from-sky-500 hover:to-blue-600 rounded-md shadow-[0_0_24px_-6px_rgba(56,189,248,0.55)] transition-all duration-150 whitespace-nowrap shrink-0 cursor-pointer"
+            className="inline-flex items-center justify-center gap-1.5 min-h-10 px-4 py-2 text-sm font-medium text-white bg-gradient-to-r from-sky-500 via-blue-600 to-violet-600 hover:from-sky-400 hover:via-blue-500 hover:to-fuchsia-500 rounded-md shadow-[0_0_26px_-6px_rgba(168,85,247,0.65)] transition-all duration-150 whitespace-nowrap shrink-0 cursor-pointer"
           >
             <span>Get Free Quote</span>
             <ArrowUpRight className="w-3.5 h-3.5" aria-hidden="true" />
@@ -97,10 +97,10 @@ export function Navbar({ onContactClick }: NavbarProps) {
       {/* Ultra-thin scroll reading progress line */}
       <div
         aria-hidden="true"
-        className="h-[1.5px] w-full bg-transparent overflow-hidden"
+        className="h-[2px] w-full bg-transparent overflow-hidden"
       >
         <div
-          className="h-full w-full origin-left bg-gradient-to-r from-sky-400 via-blue-500 to-violet-500 transition-transform duration-100"
+          className="h-full w-full origin-left bg-gradient-to-r from-sky-400 via-indigo-500 via-violet-500 to-fuchsia-500 transition-transform duration-100"
           style={{ transform: `scaleX(${scrollProgress})` }}
         />
       </div>

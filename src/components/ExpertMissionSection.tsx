@@ -46,7 +46,7 @@ export function ExpertMissionSection({ onGetQuoteClick }: ExpertMissionSectionPr
   return (
     <section
       id="about"
-      className="relative bg-[#03060E] text-slate-100 border-b border-slate-800/90 overflow-hidden"
+      className="relative bg-[#03060E] bg-aura-mesh text-slate-100 border-b border-indigo-500/20 overflow-hidden"
     >
       {/* 1. Expert Software Testing Solutions Full-Width Editorial Banner */}
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-16 lg:pt-22">
@@ -77,12 +77,15 @@ export function ExpertMissionSection({ onGetQuoteClick }: ExpertMissionSectionPr
               className="mt-3 font-display font-bold tracking-tight text-white leading-[1.08] text-balance"
               style={{ fontSize: 'clamp(2rem, 4.1vw, 3.35rem)' }}
             >
-              Expert Software Testing &amp; Digital Engineering Solutions
+              Expert Software Testing &amp;{' '}
+              <span className="text-nexaura-gradient">
+                Digital Engineering Solutions
+              </span>
             </h2>
 
             <div
               aria-hidden="true"
-              className="mt-5 h-[2px] w-28 rounded-full bg-gradient-to-r from-sky-400 via-blue-500 to-violet-500"
+              className="mt-5 h-[3px] w-32 rounded-full bg-gradient-to-r from-sky-400 via-violet-500 to-fuchsia-500"
             />
 
             <p className="mt-5 text-base sm:text-lg text-slate-200 max-w-xl leading-relaxed">
@@ -93,7 +96,7 @@ export function ExpertMissionSection({ onGetQuoteClick }: ExpertMissionSectionPr
             <button
               type="button"
               onClick={onGetQuoteClick}
-              className="mt-8 inline-flex items-center justify-center gap-2 min-h-12 px-7 py-3 text-sm font-semibold text-white bg-gradient-to-r from-blue-600 to-indigo-600 hover:from-sky-500 hover:to-blue-600 rounded-md shadow-[0_0_28px_-6px_rgba(56,189,248,0.6)] transition-all cursor-pointer whitespace-nowrap"
+              className="mt-8 inline-flex items-center justify-center gap-2 min-h-12 px-7 py-3 text-sm font-semibold text-white bg-gradient-to-r from-sky-500 via-blue-600 to-violet-600 hover:from-sky-400 hover:via-blue-500 hover:to-fuchsia-500 rounded-md shadow-[0_0_32px_-6px_rgba(168,85,247,0.68)] transition-all cursor-pointer whitespace-nowrap"
             >
               <span>Get a Free Quote</span>
               <ArrowRight className="w-4 h-4" aria-hidden="true" />
@@ -148,63 +151,84 @@ export function ExpertMissionSection({ onGetQuoteClick }: ExpertMissionSectionPr
             </div>
 
             <div className="pt-6 border-t border-slate-800/80 grid grid-cols-1 sm:grid-cols-3 gap-6">
-              {MISSION_PILLARS.map((pillar) => (
-                <div key={pillar.title} className="space-y-1.5">
-                  <p className="font-mono text-xs font-semibold text-sky-400 tabular-nums">
-                    {pillar.index}
-                  </p>
-                  <p className="font-display text-base font-bold text-white">
-                    {pillar.title}
-                  </p>
-                  <p className="text-xs sm:text-sm text-slate-400 leading-relaxed">
-                    {pillar.detail}
-                  </p>
-                </div>
-              ))}
+              {MISSION_PILLARS.map((pillar, idx) => {
+                const indexColors = ['text-sky-400', 'text-violet-400', 'text-fuchsia-400'];
+                return (
+                  <div key={pillar.title} className="space-y-1.5">
+                    <p
+                      className={`font-mono text-xs font-semibold tabular-nums ${
+                        indexColors[idx % indexColors.length]
+                      }`}
+                    >
+                      {pillar.index}
+                    </p>
+                    <p className="font-display text-base font-bold text-white">
+                      {pillar.title}
+                    </p>
+                    <p className="text-xs sm:text-sm text-slate-400 leading-relaxed">
+                      {pillar.detail}
+                    </p>
+                  </div>
+                );
+              })}
             </div>
           </div>
         </div>
 
         {/* 3. Modern 3-Panel Studio Showcase Gallery */}
         <div className="mt-16 lg:mt-20 grid grid-cols-1 md:grid-cols-3 gap-6">
-          {STUDIO_GALLERY_ITEMS.map((item) => (
-            <button
-              key={item.id}
-              type="button"
-              onClick={() => setLightboxItem(item)}
-              onPointerMove={handleSpotlightMove}
-              className="spotlight-card spotlight-border group text-left rounded-2xl bg-[#070C18] border border-white/[0.08] overflow-hidden flex flex-col justify-between transition-transform duration-200 ease-settle hover:-translate-y-1 cursor-pointer"
-            >
-              <div className="relative z-10 w-full">
-                <div className="relative aspect-[16/10] bg-black overflow-hidden border-b border-white/[0.06]">
-                  <ResilientImage
-                    src={item.image}
-                    alt={item.alt}
-                    fallbackTitle={item.title}
-                    darkSurface
-                    className="w-full h-full object-cover transition-transform duration-500 ease-settle group-hover:scale-[1.06]"
-                  />
-                  <div className="absolute inset-0 bg-gradient-to-t from-[#070C18]/90 via-transparent to-black/15" />
-                  <span
+          {STUDIO_GALLERY_ITEMS.map((item, idx) => {
+            const labelColors = ['text-sky-400', 'text-violet-400', 'text-emerald-400'];
+            const topBars = [
+              'from-sky-400 to-blue-500',
+              'from-violet-400 to-fuchsia-500',
+              'from-emerald-400 to-cyan-400',
+            ];
+            return (
+              <button
+                key={item.id}
+                type="button"
+                onClick={() => setLightboxItem(item)}
+                onPointerMove={handleSpotlightMove}
+                className="spotlight-card spotlight-border group text-left rounded-2xl bg-[#070C18] border border-white/[0.1] overflow-hidden flex flex-col justify-between transition-transform duration-200 ease-settle hover:-translate-y-1 cursor-pointer"
+              >
+                <div className="relative z-10 w-full">
+                  <div
                     aria-hidden="true"
-                    className="absolute top-3.5 right-3.5 inline-flex items-center justify-center w-9 h-9 rounded-md bg-black/60 backdrop-blur-md border border-white/15 text-slate-200 opacity-0 group-hover:opacity-100 transition-opacity duration-200"
-                  >
-                    <Maximize2 className="w-4 h-4" />
-                  </span>
-                </div>
+                    className={`h-[3px] w-full bg-gradient-to-r ${topBars[idx % topBars.length]}`}
+                  />
+                  <div className="relative aspect-[16/10] bg-black overflow-hidden border-b border-white/[0.06]">
+                    <ResilientImage
+                      src={item.image}
+                      alt={item.alt}
+                      fallbackTitle={item.title}
+                      darkSurface
+                      className="w-full h-full object-cover transition-transform duration-500 ease-settle group-hover:scale-[1.06]"
+                    />
+                    <div className="absolute inset-0 bg-gradient-to-t from-[#070C18]/90 via-transparent to-black/15" />
+                    <span
+                      aria-hidden="true"
+                      className="absolute top-3.5 right-3.5 inline-flex items-center justify-center w-9 h-9 rounded-md bg-black/60 backdrop-blur-md border border-white/15 text-slate-200 opacity-0 group-hover:opacity-100 transition-opacity duration-200"
+                    >
+                      <Maximize2 className="w-4 h-4" />
+                    </span>
+                  </div>
 
-                <div className="p-5 sm:p-6">
-                  <p className="text-xs font-medium text-sky-400">{item.label}</p>
-                  <h4 className="mt-1.5 font-display text-lg font-bold text-white tracking-tight">
-                    {item.title}
-                  </h4>
-                  <p className="mt-2 text-xs sm:text-sm text-slate-400 leading-relaxed">
-                    {item.caption}
-                  </p>
+                  <div className="p-5 sm:p-6">
+                    <p className={`text-xs font-medium ${labelColors[idx % labelColors.length]}`}>
+                      {item.label}
+                    </p>
+                    <h4 className="mt-1.5 font-display text-lg font-bold text-white tracking-tight">
+                      {item.title}
+                    </h4>
+                    <p className="mt-2 text-xs sm:text-sm text-slate-400 leading-relaxed">
+                      {item.caption}
+                    </p>
+                  </div>
                 </div>
-              </div>
-            </button>
-          ))}
+              </button>
+            );
+          })}
         </div>
       </div>
 

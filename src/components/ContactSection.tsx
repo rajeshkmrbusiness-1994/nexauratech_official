@@ -117,13 +117,13 @@ export function ContactSection({
       id="contact"
       className="relative py-18 lg:py-24 bg-[#040710] bg-tech-grid text-slate-100 overflow-hidden"
     >
-      {/* Subtle brand cyan-to-violet ambient glow */}
+      {/* Vibrant brand cyan-violet-fuchsia ambient glow */}
       <div
         aria-hidden="true"
         className="pointer-events-none absolute inset-0"
         style={{
           background:
-            'radial-gradient(ellipse 55% 50% at 85% 20%, rgba(37, 99, 235, 0.14), rgba(139, 92, 246, 0.08) 45%, rgba(5, 8, 17, 0) 75%)',
+            'radial-gradient(ellipse 46% 48% at 15% 22%, rgba(14, 165, 233, 0.16), transparent 65%), radial-gradient(ellipse 52% 50% at 85% 20%, rgba(168, 85, 247, 0.2), transparent 65%), radial-gradient(ellipse 44% 40% at 72% 92%, rgba(236, 72, 153, 0.14), transparent 70%)',
         }}
       />
 
@@ -183,7 +183,7 @@ export function ContactSection({
                 </p>
                 <div className="mt-2 flex items-center gap-3 flex-wrap">
                   <span className="inline-flex items-center gap-2 font-mono text-sm sm:text-base font-medium text-white tabular-nums">
-                    <ShieldCheck className="w-4 h-4 text-sky-400 shrink-0" aria-hidden="true" />
+                    <ShieldCheck className="w-4 h-4 text-emerald-400 shrink-0" aria-hidden="true" />
                     <span>{COMPANY_INFO.gstin}</span>
                   </span>
                   <button
@@ -445,7 +445,7 @@ export function ContactSection({
                 <div className="flex flex-col sm:flex-row sm:items-center gap-3 sm:gap-5">
                   <button
                     type="submit"
-                    className="w-full sm:w-auto inline-flex items-center justify-center gap-2 min-h-12 px-7 py-3 text-sm font-semibold text-white bg-gradient-to-r from-blue-600 to-indigo-600 hover:from-sky-500 hover:to-blue-600 rounded-md shadow-[0_0_28px_-6px_rgba(56,189,248,0.55)] transition-all cursor-pointer whitespace-nowrap"
+                    className="w-full sm:w-auto inline-flex items-center justify-center gap-2 min-h-12 px-7 py-3 text-sm font-semibold text-white bg-gradient-to-r from-sky-500 via-blue-600 to-fuchsia-600 hover:from-sky-400 hover:via-blue-500 hover:to-pink-500 rounded-md shadow-[0_0_32px_-6px_rgba(168,85,247,0.68)] transition-all cursor-pointer whitespace-nowrap"
                   >
                     <Send className="w-4 h-4" aria-hidden="true" />
                     <span>Send Inquiry</span>

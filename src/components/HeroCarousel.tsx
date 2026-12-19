@@ -68,13 +68,13 @@ export function HeroCarousel({ onSlideCta }: HeroCarouselProps) {
       <div className="relative overflow-hidden border-b border-slate-900 min-h-[300px] sm:min-h-[360px] lg:min-h-[410px] flex items-center justify-center">
         <HeroTechBackdrop3D />
 
-        {/* Subtle outer edge vignette only — keeps live 3D waves & rings fully visible behind the transparent logo */}
+        {/* Vibrant cyan-violet-fuchsia aurora bloom keeping live 3D waves visible behind the transparent logo */}
         <div
           aria-hidden="true"
           className="pointer-events-none absolute inset-0"
           style={{
             background:
-              'radial-gradient(ellipse 68% 72% at 50% 48%, rgba(56, 189, 248, 0.08) 0%, rgba(168, 85, 247, 0.05) 38%, rgba(0, 0, 0, 0.42) 72%, rgba(0, 0, 0, 0.88) 100%)',
+              'radial-gradient(ellipse 46% 62% at 22% 45%, rgba(14, 165, 233, 0.24) 0%, transparent 65%), radial-gradient(ellipse 46% 62% at 78% 45%, rgba(192, 38, 211, 0.22) 0%, transparent 65%), radial-gradient(ellipse 74% 76% at 50% 48%, rgba(56, 189, 248, 0.1) 0%, rgba(139, 92, 246, 0.08) 42%, rgba(0, 0, 0, 0.55) 85%, rgba(0, 0, 0, 0.88) 100%)',
           }}
         />
 
@@ -102,13 +102,13 @@ export function HeroCarousel({ onSlideCta }: HeroCarouselProps) {
 
       {/* Full-Bleed Software Engineering Visual Carousel */}
       <div
-        className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-8 pb-10 lg:pt-10 lg:pb-12"
+        className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-8 pb-10 lg:pt-10 lg:pb-12"
         onMouseEnter={() => setHovered(true)}
         onMouseLeave={() => setHovered(false)}
         onKeyDown={handleKeyDown}
         tabIndex={-1}
       >
-        <div className="relative rounded-2xl overflow-hidden border border-white/[0.1] bg-[#040711] min-h-[470px] sm:min-h-[520px] lg:min-h-[560px] flex items-end lg:items-center shadow-[0_32px_90px_-30px_rgba(37,99,235,0.42)]">
+        <div className="relative rounded-2xl overflow-hidden border border-sky-400/25 bg-[#040711] min-h-[470px] sm:min-h-[520px] lg:min-h-[560px] flex items-end lg:items-center shadow-[0_32px_100px_-28px_rgba(139,92,246,0.5)]">
           {/* Animated Software Engineering Slide Background */}
           <div className="absolute inset-0 overflow-hidden">
             <ResilientImage
@@ -145,7 +145,7 @@ export function HeroCarousel({ onSlideCta }: HeroCarouselProps) {
                 <button
                   type="button"
                   onClick={() => onSlideCta(activeSlide)}
-                  className="inline-flex items-center justify-center gap-2 min-h-12 px-6 py-3 text-sm font-semibold text-white bg-gradient-to-r from-blue-600 to-indigo-600 hover:from-sky-500 hover:to-blue-600 rounded-md shadow-[0_0_28px_-6px_rgba(56,189,248,0.55)] transition-all duration-150 ease-settle whitespace-nowrap shrink-0 cursor-pointer"
+                  className="inline-flex items-center justify-center gap-2 min-h-12 px-6 py-3 text-sm font-semibold text-white bg-gradient-to-r from-sky-500 via-blue-600 to-violet-600 hover:from-sky-400 hover:via-blue-500 hover:to-fuchsia-500 rounded-md shadow-[0_0_32px_-6px_rgba(56,189,248,0.65)] transition-all duration-150 ease-settle whitespace-nowrap shrink-0 cursor-pointer"
                 >
                   <span>{activeSlide.ctaLabel}</span>
                   <ArrowRight className="w-4 h-4" aria-hidden="true" />
@@ -200,14 +200,14 @@ export function HeroCarousel({ onSlideCta }: HeroCarouselProps) {
             </div>
           </div>
 
-          {/* Bottom Interactive Slide Tabs with live progress rail */}
-          <div className="absolute bottom-0 inset-x-0 z-10 border-t border-white/[0.08] bg-[#02050B]/88 backdrop-blur-xl">
-            <div className="h-[2px] w-full bg-slate-900 overflow-hidden">
+          {/* Bottom Interactive Slide Tabs with vibrant live progress rail */}
+          <div className="absolute bottom-0 inset-x-0 z-10 border-t border-white/[0.1] bg-[#02050B]/88 backdrop-blur-xl">
+            <div className="h-[3px] w-full bg-slate-900 overflow-hidden">
               {!isPaused && (
                 <div
                   key={`prog-${activeSlide.id}`}
                   aria-hidden="true"
-                  className="h-full w-full bg-gradient-to-r from-sky-400 via-blue-500 to-violet-500 animate-slide-progress"
+                  className="h-full w-full bg-gradient-to-r from-sky-400 via-indigo-500 to-fuchsia-500 animate-slide-progress"
                 />
               )}
             </div>
@@ -226,9 +226,9 @@ export function HeroCarousel({ onSlideCta }: HeroCarouselProps) {
                       role="tab"
                       aria-selected={isActive}
                       onClick={() => setActiveIndex(idx)}
-                      className={`min-h-9 px-3.5 py-1.5 text-xs font-medium rounded-md transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
+                      className={`min-h-9 px-3.5 py-1.5 text-xs font-medium rounded-md transition-all whitespace-nowrap shrink-0 cursor-pointer ${
                         isActive
-                          ? 'bg-blue-600 text-white shadow-[0_0_20px_-6px_rgba(56,189,248,0.65)]'
+                          ? 'bg-gradient-to-r from-sky-500 via-blue-600 to-violet-600 text-white shadow-[0_0_22px_-4px_rgba(168,85,247,0.7)]'
                           : 'text-slate-400 hover:text-white'
                       }`}
                     >
@@ -239,36 +239,53 @@ export function HeroCarousel({ onSlideCta }: HeroCarouselProps) {
                 })}
               </div>
 
-              <span className="hidden md:inline text-xs font-mono text-slate-400 tabular-nums shrink-0">
+              <span className="hidden md:inline text-xs font-mono text-sky-300 tabular-nums shrink-0">
                 0{activeIndex + 1} / 0{total}
               </span>
             </div>
           </div>
         </div>
 
-        {/* Clean 4-column trust strip below carousel */}
+        {/* Clean 4-column color-accented trust strip below carousel */}
         <div className="mt-10 grid grid-cols-2 lg:grid-cols-4 gap-6 pt-6 border-t border-slate-900">
-          {QUICK_TRUST_STRIP.map((item) => (
-            <div key={item.value} className="space-y-1">
-              <p className="font-display text-base sm:text-lg font-bold text-white">
-                {item.value}
-              </p>
-              <p className="text-xs sm:text-sm text-slate-400">{item.label}</p>
-            </div>
-          ))}
+          {QUICK_TRUST_STRIP.map((item, idx) => {
+            const accents = [
+              'text-sky-300',
+              'text-indigo-300',
+              'text-fuchsia-300',
+              'text-emerald-300',
+            ];
+            return (
+              <div key={item.value} className="space-y-1">
+                <p className={`font-display text-base sm:text-lg font-bold ${accents[idx % accents.length]}`}>
+                  {item.value}
+                </p>
+                <p className="text-xs sm:text-sm text-slate-400">{item.label}</p>
+              </div>
+            );
+          })}
         </div>
       </div>
 
       {/* Smooth Engineering Stack Marquee Strip (real tools only, pauses on hover) */}
-      <div className="border-t border-slate-900/90 bg-[#03060E] py-4 overflow-hidden select-none">
+      <div className="border-t border-indigo-500/20 bg-gradient-to-r from-[#040918] via-[#09081c] to-[#040918] py-4 overflow-hidden select-none">
         <div className="animate-marquee flex items-center gap-10">
           {[...TOOL_MARQUEE_ITEMS, ...TOOL_MARQUEE_ITEMS].map((tool, index) => (
             <span
               key={`${tool}-${index}`}
-              className="text-xs sm:text-sm font-medium text-slate-400 whitespace-nowrap shrink-0 flex items-center gap-10"
+              className="text-xs sm:text-sm font-medium text-slate-300 whitespace-nowrap shrink-0 flex items-center gap-10"
             >
               <span>{tool}</span>
-              <span aria-hidden="true" className="text-slate-700">
+              <span
+                aria-hidden="true"
+                className={
+                  index % 3 === 0
+                    ? 'text-sky-400'
+                    : index % 3 === 1
+                    ? 'text-violet-400'
+                    : 'text-fuchsia-400'
+                }
+              >
                 ·
               </span>
             </span>
