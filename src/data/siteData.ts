@@ -55,6 +55,47 @@ export const COMPANY_INFO = {
   logo: '/assets/aistudio/nexaura_logo_transparent.png',
 } as const;
 
+export type SocialPlatform = 'instagram' | 'x' | 'linkedin' | 'facebook';
+
+export interface SocialLinkItem {
+  id: SocialPlatform;
+  name: string;
+  handle: string;
+  ariaLabel: string;
+  url: string;
+}
+
+export const SOCIAL_LINKS: SocialLinkItem[] = [
+  {
+    id: 'instagram',
+    name: 'Instagram',
+    handle: '@nexauratech.official',
+    ariaLabel: 'Follow Nexaura Tech on Instagram',
+    url: 'https://www.instagram.com/nexauratech.official?evlk=MXhnMjl6eWJwdzBmdw==',
+  },
+  {
+    id: 'x',
+    name: 'X (Twitter)',
+    handle: '@nexaura_tech',
+    ariaLabel: 'Follow Nexaura Tech on X (Twitter)',
+    url: 'https://x.com/nexaura_tech',
+  },
+  {
+    id: 'linkedin',
+    name: 'LinkedIn',
+    handle: 'Nexaura Tech',
+    ariaLabel: 'Connect with Nexaura Tech on LinkedIn',
+    url: 'https://www.linkedin.com/in/nexaura-tech-61347b458/',
+  },
+  {
+    id: 'facebook',
+    name: 'Facebook',
+    handle: 'Nexaura Tech',
+    ariaLabel: 'Follow Nexaura Tech on Facebook',
+    url: 'https://www.facebook.com/share/19VLTdFPYh/',
+  },
+];
+
 export const ASSETS = {
   // Authentic software testing, web dev, and mobile app engineering visuals
   swManualQa: '/src/assets/images/sw_manual_testing_1797614049944.jpg',

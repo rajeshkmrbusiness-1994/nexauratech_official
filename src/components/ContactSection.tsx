@@ -4,13 +4,13 @@ import {
   Check,
   CheckCircle2,
   Copy,
-  Instagram,
   Mail,
   Send,
   ShieldCheck,
   X,
 } from 'lucide-react';
-import { COMPANY_INFO } from '../data/siteData';
+import { COMPANY_INFO, SOCIAL_LINKS } from '../data/siteData';
+import { SocialIcon, SOCIAL_PLATFORM_STYLES } from './SocialIcons';
 import { handleSpotlightMove } from '../utils/spotlight';
 
 interface ContactSectionProps {
@@ -212,15 +212,34 @@ export function ContactSection({
 
               <div className="pt-4 border-t border-slate-800/90">
                 <p className="text-xs font-medium text-slate-400">Follow Us</p>
-                <a
-                  href={COMPANY_INFO.instagramUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="mt-2 inline-flex items-center gap-2.5 min-h-10 px-4 py-2 rounded-lg bg-[#0B1120] border border-white/[0.1] text-sm font-medium text-slate-100 hover:text-white hover:border-pink-400/60 hover:bg-gradient-to-r hover:from-purple-600/20 hover:via-pink-600/15 hover:to-amber-500/15 transition-all"
-                >
-                  <Instagram className="w-4 h-4 text-pink-400" aria-hidden="true" />
-                  <span>{COMPANY_INFO.instagramHandle}</span>
-                </a>
+                <div className="mt-2.5 grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                  {SOCIAL_LINKS.map((social) => {
+                    const style = SOCIAL_PLATFORM_STYLES[social.id];
+                    return (
+                      <a
+                        key={social.id}
+                        href={social.url}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        aria-label={social.ariaLabel}
+                        className={`inline-flex items-center gap-2.5 min-h-11 px-3.5 py-2 rounded-lg bg-[#0B1120] border border-white/[0.1] text-slate-100 hover:text-white transition-all ${style.hover}`}
+                      >
+                        <SocialIcon
+                          platform={social.id}
+                          className={`w-4 h-4 shrink-0 ${style.icon}`}
+                        />
+                        <span className="min-w-0 flex flex-col leading-tight">
+                          <span className="text-xs font-semibold text-white">
+                            {social.name}
+                          </span>
+                          <span className="text-[11px] text-slate-400 truncate">
+                            {social.handle}
+                          </span>
+                        </span>
+                      </a>
+                    );
+                  })}
+                </div>
               </div>
             </div>
           </div>

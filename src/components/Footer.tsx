@@ -1,5 +1,6 @@
-import { Instagram, Mail } from 'lucide-react';
-import { COMPANY_INFO } from '../data/siteData';
+import { Mail } from 'lucide-react';
+import { COMPANY_INFO, SOCIAL_LINKS } from '../data/siteData';
+import { SocialIcon, SOCIAL_PLATFORM_STYLES } from './SocialIcons';
 
 interface FooterProps {
   onOpenPrivacy: () => void;
@@ -56,8 +57,8 @@ export function Footer({ onOpenPrivacy }: FooterProps) {
             </a>
           </nav>
 
-          {/* Direct Contact & Official Instagram Link */}
-          <div className="flex items-center justify-center md:justify-end gap-3">
+          {/* Direct Contact & Official Social Media Links */}
+          <div className="flex flex-wrap items-center justify-center md:justify-end gap-2.5">
             <a
               href={`mailto:${COMPANY_INFO.email}`}
               aria-label={`Email ${COMPANY_INFO.email}`}
@@ -66,16 +67,25 @@ export function Footer({ onOpenPrivacy }: FooterProps) {
             >
               <Mail className="w-4 h-4" aria-hidden="true" />
             </a>
-            <a
-              href={COMPANY_INFO.instagramUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              aria-label="Follow Nexaura Tech on Instagram"
-              className="inline-flex items-center justify-center gap-2 h-10 px-3.5 rounded-lg bg-[#090F1E] border border-white/[0.08] text-slate-200 hover:text-white hover:border-fuchsia-400/60 hover:bg-gradient-to-r hover:from-purple-600/25 hover:via-pink-600/20 hover:to-amber-500/20 transition-all text-xs font-medium whitespace-nowrap"
-            >
-              <Instagram className="w-4 h-4 text-pink-400" aria-hidden="true" />
-              <span>Instagram</span>
-            </a>
+            {SOCIAL_LINKS.map((social) => {
+              const style = SOCIAL_PLATFORM_STYLES[social.id];
+              return (
+                <a
+                  key={social.id}
+                  href={social.url}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label={social.ariaLabel}
+                  title={`${social.name} · ${social.handle}`}
+                  className={`inline-flex items-center justify-center w-10 h-10 rounded-lg bg-[#090F1E] border border-white/[0.08] text-slate-200 hover:text-white transition-all ${style.hover}`}
+                >
+                  <SocialIcon
+                    platform={social.id}
+                    className={`w-4 h-4 ${style.icon}`}
+                  />
+                </a>
+              );
+            })}
           </div>
         </div>
 
