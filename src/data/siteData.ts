@@ -48,7 +48,12 @@ export interface BusinessTemplate {
 export const COMPANY_INFO = {
   name: 'Nexaura Tech',
   gstin: '33CIQPR2748E1ZZ',
+  primaryEmail: 'nexauratech.team@gmail.com',
   email: 'info@nexauratech.in',
+  inquiryEmails: ['nexauratech.team@gmail.com', 'info@nexauratech.in'],
+  whatsappDisplay: '+91 97892 70232',
+  whatsappUrl:
+    'https://wa.me/919789270232?text=Hi%20Nexaura%20Tech%2C%20I%20would%20like%20to%20discuss%20a%20project.',
   instagramUrl:
     'https://www.instagram.com/nexauratech.official?evlk=MXhnMjl6eWJwdzBmdw==',
   instagramHandle: '@nexauratech.official',

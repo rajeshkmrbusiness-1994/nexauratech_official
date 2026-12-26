@@ -30,7 +30,7 @@ const POLICY_SECTIONS = [
   },
   {
     title: '6. Your Rights & Contact',
-    body: `You may request access to, correction of, or deletion of any personal details you have shared with us at any time by emailing ${COMPANY_INFO.email}.`,
+    body: `You may request access to, correction of, or deletion of any personal details you have shared with us at any time by emailing ${COMPANY_INFO.primaryEmail} or ${COMPANY_INFO.email}.`,
   },
   {
     title: '7. Updates to This Policy',
@@ -115,10 +115,10 @@ export function PrivacyPolicyModal({ open, onClose }: PrivacyPolicyModalProps) {
         {/* Footer Bar */}
         <div className="px-6 py-4 bg-[#050914] border-t border-white/[0.08] flex flex-col sm:flex-row sm:items-center justify-between gap-3">
           <a
-            href={`mailto:${COMPANY_INFO.email}`}
+            href={`mailto:${COMPANY_INFO.primaryEmail}?cc=${encodeURIComponent(COMPANY_INFO.email)}`}
             className="text-xs sm:text-sm text-sky-400 hover:text-sky-300 transition-colors"
           >
-            Questions? Contact {COMPANY_INFO.email}
+            Questions? Contact {COMPANY_INFO.primaryEmail}
           </a>
           <button
             type="button"

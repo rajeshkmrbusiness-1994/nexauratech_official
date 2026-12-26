@@ -4,13 +4,14 @@ import {
   Check,
   CheckCircle2,
   Copy,
+  Loader2,
   Mail,
   Send,
   ShieldCheck,
   X,
 } from 'lucide-react';
 import { COMPANY_INFO, SOCIAL_LINKS } from '../data/siteData';
-import { SocialIcon, SOCIAL_PLATFORM_STYLES } from './SocialIcons';
+import { SocialIcon, SOCIAL_PLATFORM_STYLES, WhatsAppIcon } from './SocialIcons';
 import { handleSpotlightMove } from '../utils/spotlight';
 
 interface ContactSectionProps {
@@ -63,7 +64,11 @@ export function ContactSection({
   });
   const [errors, setErrors] = useState<FormErrors>({});
   const [submittedRef, setSubmittedRef] = useState<string | null>(null);
-  const [copiedField, setCopiedField] = useState<'email' | 'gstin' | null>(null);
+  const [submitting, setSubmitting] = useState(false);
+  const [submitError, setSubmitError] = useState<string | null>(null);
+  const [copiedField, setCopiedField] = useState<
+    'primaryEmail' | 'email' | 'whatsapp' | 'gstin' | null
+  >(null);
 
   const handleChange = (field: keyof FormValues, value: string) => {
     setValues((prev) => ({ ...prev, [field]: value }));
@@ -72,7 +77,32 @@ export function ContactSection({
     }
   };
 
-  const handleSubmit = (e: FormEvent<HTMLFormElement>) => {
+  const buildMailtoHref = (reference?: string) => {
+    const subjectParts = ['New Inquiry'];
+    if (selectedTemplate) subjectParts.push(selectedTemplate);
+    if (values.name.trim()) subjectParts.push(`from ${values.name.trim()}`);
+    const subject = subjectParts.join(' — ');
+
+    const bodyLines = [
+      reference ? `Reference: ${reference}` : null,
+      `Name: ${values.name.trim()}`,
+      `Email: ${values.email.trim()}`,
+      values.phone.trim() ? `Phone / WhatsApp: ${values.phone.trim()}` : null,
+      selectedTemplate ? `Chosen Template: ${selectedTemplate}` : null,
+      selectedServices.length > 0 ? `Services: ${selectedServices.join(', ')}` : null,
+      '',
+      'Project Requirement:',
+      values.message.trim(),
+    ].filter((line): line is string => line !== null);
+
+    return `mailto:${COMPANY_INFO.primaryEmail}?cc=${encodeURIComponent(
+      COMPANY_INFO.email
+    )}&subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(
+      bodyLines.join('\n')
+    )}`;
+  };
+
+  const handleSubmit = async (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault();
     const nextErrors: FormErrors = {};
     if (!values.name.trim() || values.name.trim().length < 2) {
@@ -93,10 +123,64 @@ export function ContactSection({
       return;
     }
 
-    setSubmittedRef(`NXT-${Math.floor(100000 + Math.random() * 900000)}`);
+    const refId = `NXT-${Math.floor(100000 + Math.random() * 900000)}`;
+    setSubmitting(true);
+    setSubmitError(null);
+
+    try {
+      const response = await fetch(
+        `https://formsubmit.co/ajax/${COMPANY_INFO.primaryEmail}`,
+        {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+            Accept: 'application/json',
+          },
+          body: JSON.stringify({
+            _subject: `New Inquiry (${refId}) — ${values.name.trim()}`,
+            _cc: COMPANY_INFO.email,
+            _replyto: values.email.trim(),
+            _template: 'table',
+            _captcha: 'false',
+            Reference: refId,
+            Name: values.name.trim(),
+            Email: values.email.trim(),
+            'Phone / WhatsApp': values.phone.trim() || 'Not provided',
+            'Chosen Template': selectedTemplate || 'None',
+            Services:
+              selectedServices.length > 0
+                ? selectedServices.join(', ')
+                : 'General Inquiry',
+            Message: values.message.trim(),
+          }),
+        }
+      );
+
+      const data = await response.json().catch(() => null);
+      if (
+        response.ok &&
+        data &&
+        (data.success === true || data.success === 'true')
+      ) {
+        setSubmittedRef(refId);
+      } else {
+        setSubmitError(
+          'Could not send automatically right now. Please click below to send your inquiry directly via email.'
+        );
+      }
+    } catch {
+      setSubmitError(
+        'Network issue while sending automatically. Please click below to send your inquiry directly via email.'
+      );
+    } finally {
+      setSubmitting(false);
+    }
   };
 
-  const handleCopy = async (field: 'email' | 'gstin', text: string) => {
+  const handleCopy = async (
+    field: 'primaryEmail' | 'email' | 'whatsapp' | 'gstin',
+    text: string
+  ) => {
     try {
       await navigator.clipboard.writeText(text);
       setCopiedField(field);
@@ -108,6 +192,7 @@ export function ContactSection({
 
   const handleReset = () => {
     setSubmittedRef(null);
+    setSubmitError(null);
     setValues({ name: '', email: '', phone: '', message: '' });
     setErrors({});
   };
@@ -148,20 +233,85 @@ export function ContactSection({
             <div className="pt-6 border-t border-slate-800 space-y-5">
               <div>
                 <p className="text-xs font-medium text-slate-400">Direct Email</p>
+                <div className="mt-2 space-y-2.5">
+                  <div className="flex items-center gap-3 flex-wrap">
+                    <a
+                      href={`mailto:${COMPANY_INFO.primaryEmail}?cc=${encodeURIComponent(COMPANY_INFO.email)}`}
+                      className="inline-flex items-center gap-2 text-sm sm:text-base font-semibold text-white hover:text-sky-400 transition-colors break-all"
+                    >
+                      <Mail className="w-4 h-4 text-sky-400 shrink-0" aria-hidden="true" />
+                      <span>{COMPANY_INFO.primaryEmail}</span>
+                    </a>
+                    <button
+                      type="button"
+                      onClick={() =>
+                        handleCopy('primaryEmail', COMPANY_INFO.primaryEmail)
+                      }
+                      className="inline-flex items-center gap-1 min-h-9 px-2.5 py-1 text-xs font-medium text-slate-200 bg-slate-900 border border-slate-700 hover:border-slate-500 rounded cursor-pointer transition-colors"
+                    >
+                      {copiedField === 'primaryEmail' ? (
+                        <>
+                          <Check className="w-3.5 h-3.5 text-emerald-400" aria-hidden="true" />
+                          <span>Copied</span>
+                        </>
+                      ) : (
+                        <>
+                          <Copy className="w-3.5 h-3.5" aria-hidden="true" />
+                          <span>Copy</span>
+                        </>
+                      )}
+                    </button>
+                  </div>
+
+                  <div className="flex items-center gap-3 flex-wrap">
+                    <a
+                      href={`mailto:${COMPANY_INFO.email}`}
+                      className="inline-flex items-center gap-2 text-sm sm:text-base font-medium text-slate-200 hover:text-sky-400 transition-colors break-all"
+                    >
+                      <Mail className="w-4 h-4 text-violet-400 shrink-0" aria-hidden="true" />
+                      <span>{COMPANY_INFO.email}</span>
+                    </a>
+                    <button
+                      type="button"
+                      onClick={() => handleCopy('email', COMPANY_INFO.email)}
+                      className="inline-flex items-center gap-1 min-h-9 px-2.5 py-1 text-xs font-medium text-slate-200 bg-slate-900 border border-slate-700 hover:border-slate-500 rounded cursor-pointer transition-colors"
+                    >
+                      {copiedField === 'email' ? (
+                        <>
+                          <Check className="w-3.5 h-3.5 text-emerald-400" aria-hidden="true" />
+                          <span>Copied</span>
+                        </>
+                      ) : (
+                        <>
+                          <Copy className="w-3.5 h-3.5" aria-hidden="true" />
+                          <span>Copy</span>
+                        </>
+                      )}
+                    </button>
+                  </div>
+                </div>
+              </div>
+
+              {/* Direct Business WhatsApp */}
+              <div className="pt-4 border-t border-slate-800/90">
+                <p className="text-xs font-medium text-slate-400">WhatsApp Business</p>
                 <div className="mt-2 flex items-center gap-3 flex-wrap">
                   <a
-                    href={`mailto:${COMPANY_INFO.email}`}
-                    className="inline-flex items-center gap-2 text-base font-semibold text-white hover:text-sky-400 transition-colors"
+                    href={COMPANY_INFO.whatsappUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label={`Chat with Nexaura Tech on WhatsApp at ${COMPANY_INFO.whatsappDisplay}`}
+                    className="inline-flex items-center gap-2 text-base font-semibold text-white hover:text-emerald-400 transition-colors"
                   >
-                    <Mail className="w-4 h-4 text-sky-400" aria-hidden="true" />
-                    <span>{COMPANY_INFO.email}</span>
+                    <WhatsAppIcon className="w-4.5 h-4.5 text-emerald-400 shrink-0" />
+                    <span className="tabular-nums">{COMPANY_INFO.whatsappDisplay}</span>
                   </a>
                   <button
                     type="button"
-                    onClick={() => handleCopy('email', COMPANY_INFO.email)}
+                    onClick={() => handleCopy('whatsapp', COMPANY_INFO.whatsappDisplay)}
                     className="inline-flex items-center gap-1 min-h-9 px-2.5 py-1 text-xs font-medium text-slate-200 bg-slate-900 border border-slate-700 hover:border-slate-500 rounded cursor-pointer transition-colors"
                   >
-                    {copiedField === 'email' ? (
+                    {copiedField === 'whatsapp' ? (
                       <>
                         <Check className="w-3.5 h-3.5 text-emerald-400" aria-hidden="true" />
                         <span>Copied</span>
@@ -265,8 +415,15 @@ export function ContactSection({
                       Thank you, {values.name}! Inquiry received.
                     </h3>
                     <p className="mt-1.5 text-sm text-slate-300 leading-relaxed">
-                      Our team at {COMPANY_INFO.name} has received your request and will
-                      reach out to{' '}
+                      Our team at {COMPANY_INFO.name} has received your request at{' '}
+                      <span className="font-medium text-white">
+                        {COMPANY_INFO.primaryEmail}
+                      </span>{' '}
+                      (with a copy to{' '}
+                      <span className="font-medium text-slate-200">
+                        {COMPANY_INFO.email}
+                      </span>
+                      ) and will reach out to{' '}
                       <span className="font-medium text-white">{values.email}</span> to
                       discuss the next steps.
                     </p>
@@ -292,13 +449,22 @@ export function ContactSection({
                   </div>
                 )}
 
-                <button
-                  type="button"
-                  onClick={handleReset}
-                  className="inline-flex items-center justify-center min-h-11 px-5 py-2.5 text-sm font-semibold text-white bg-blue-600 hover:bg-blue-500 rounded-md transition-colors cursor-pointer"
-                >
-                  Send Another Inquiry
-                </button>
+                <div className="flex flex-wrap items-center gap-3">
+                  <button
+                    type="button"
+                    onClick={handleReset}
+                    className="inline-flex items-center justify-center min-h-11 px-5 py-2.5 text-sm font-semibold text-white bg-blue-600 hover:bg-blue-500 rounded-md transition-colors cursor-pointer"
+                  >
+                    Send Another Inquiry
+                  </button>
+                  <a
+                    href={buildMailtoHref(submittedRef)}
+                    className="inline-flex items-center justify-center gap-2 min-h-11 px-4 py-2.5 text-sm font-medium text-slate-200 bg-[#060B16] border border-slate-700 hover:border-sky-400/60 hover:text-white rounded-md transition-colors"
+                  >
+                    <Mail className="w-4 h-4 text-sky-400" aria-hidden="true" />
+                    <span>Open in Email App</span>
+                  </a>
+                </div>
               </div>
             ) : (
               <form onSubmit={handleSubmit} noValidate className="space-y-5">
@@ -461,13 +627,42 @@ export function ContactSection({
                   )}
                 </div>
 
+                {submitError && (
+                  <div
+                    role="alert"
+                    className="p-3.5 rounded-lg bg-rose-950/40 border border-rose-500/40 text-xs sm:text-sm text-rose-200 flex flex-col sm:flex-row sm:items-center justify-between gap-3"
+                  >
+                    <span className="flex items-start gap-2">
+                      <AlertCircle className="w-4 h-4 text-rose-400 shrink-0 mt-0.5" aria-hidden="true" />
+                      <span>{submitError}</span>
+                    </span>
+                    <a
+                      href={buildMailtoHref()}
+                      className="inline-flex items-center justify-center gap-1.5 min-h-9 px-3.5 py-1.5 rounded-md bg-rose-500/20 border border-rose-400/50 text-xs font-semibold text-white hover:bg-rose-500/35 transition-colors whitespace-nowrap shrink-0"
+                    >
+                      <Mail className="w-3.5 h-3.5" aria-hidden="true" />
+                      <span>Send via Email App</span>
+                    </a>
+                  </div>
+                )}
+
                 <div className="flex flex-col sm:flex-row sm:items-center gap-3 sm:gap-5">
                   <button
                     type="submit"
-                    className="w-full sm:w-auto inline-flex items-center justify-center gap-2 min-h-12 px-7 py-3 text-sm font-semibold text-white bg-gradient-to-r from-sky-500 via-blue-600 to-fuchsia-600 hover:from-sky-400 hover:via-blue-500 hover:to-pink-500 rounded-md shadow-[0_0_32px_-6px_rgba(168,85,247,0.68)] transition-all cursor-pointer whitespace-nowrap"
+                    disabled={submitting}
+                    className="w-full sm:w-auto inline-flex items-center justify-center gap-2 min-h-12 px-7 py-3 text-sm font-semibold text-white bg-gradient-to-r from-sky-500 via-blue-600 to-fuchsia-600 hover:from-sky-400 hover:via-blue-500 hover:to-pink-500 disabled:opacity-70 disabled:cursor-not-allowed rounded-md shadow-[0_0_32px_-6px_rgba(168,85,247,0.68)] transition-all cursor-pointer whitespace-nowrap"
                   >
-                    <Send className="w-4 h-4" aria-hidden="true" />
-                    <span>Send Inquiry</span>
+                    {submitting ? (
+                      <>
+                        <Loader2 className="w-4 h-4 animate-spin" aria-hidden="true" />
+                        <span>Sending...</span>
+                      </>
+                    ) : (
+                      <>
+                        <Send className="w-4 h-4" aria-hidden="true" />
+                        <span>Send Inquiry</span>
+                      </>
+                    )}
                   </button>
                   <p className="text-xs text-slate-400">
                     By submitting, you agree to our{' '}

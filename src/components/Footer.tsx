@@ -1,6 +1,6 @@
 import { Mail } from 'lucide-react';
 import { COMPANY_INFO, SOCIAL_LINKS } from '../data/siteData';
-import { SocialIcon, SOCIAL_PLATFORM_STYLES } from './SocialIcons';
+import { SocialIcon, SOCIAL_PLATFORM_STYLES, WhatsAppIcon } from './SocialIcons';
 
 interface FooterProps {
   onOpenPrivacy: () => void;
@@ -60,12 +60,22 @@ export function Footer({ onOpenPrivacy }: FooterProps) {
           {/* Direct Contact & Official Social Media Links */}
           <div className="flex flex-wrap items-center justify-center md:justify-end gap-2.5">
             <a
-              href={`mailto:${COMPANY_INFO.email}`}
-              aria-label={`Email ${COMPANY_INFO.email}`}
+              href={`mailto:${COMPANY_INFO.primaryEmail}?cc=${encodeURIComponent(COMPANY_INFO.email)}`}
+              aria-label={`Email ${COMPANY_INFO.primaryEmail}`}
               className="inline-flex items-center justify-center w-10 h-10 rounded-lg bg-[#090F1E] border border-white/[0.08] text-slate-300 hover:text-sky-400 hover:border-sky-400/50 transition-colors"
-              title={COMPANY_INFO.email}
+              title={`${COMPANY_INFO.primaryEmail} · ${COMPANY_INFO.email}`}
             >
               <Mail className="w-4 h-4" aria-hidden="true" />
+            </a>
+            <a
+              href={COMPANY_INFO.whatsappUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label={`Chat on WhatsApp at ${COMPANY_INFO.whatsappDisplay}`}
+              className="inline-flex items-center justify-center w-10 h-10 rounded-lg bg-[#090F1E] border border-white/[0.08] text-emerald-400 hover:text-white hover:border-emerald-400/60 hover:bg-emerald-500/20 transition-all"
+              title={`WhatsApp · ${COMPANY_INFO.whatsappDisplay}`}
+            >
+              <WhatsAppIcon className="w-4 h-4" />
             </a>
             {SOCIAL_LINKS.map((social) => {
               const style = SOCIAL_PLATFORM_STYLES[social.id];
