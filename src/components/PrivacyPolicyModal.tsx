@@ -114,12 +114,23 @@ export function PrivacyPolicyModal({ open, onClose }: PrivacyPolicyModalProps) {
 
         {/* Footer Bar */}
         <div className="px-6 py-4 bg-[#050914] border-t border-white/[0.08] flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-          <a
-            href={`mailto:${COMPANY_INFO.primaryEmail}?cc=${encodeURIComponent(COMPANY_INFO.email)}`}
-            className="text-xs sm:text-sm text-sky-400 hover:text-sky-300 transition-colors"
-          >
-            Questions? Contact {COMPANY_INFO.primaryEmail}
-          </a>
+          <div className="flex flex-wrap items-center gap-x-4 gap-y-1.5 text-xs sm:text-sm">
+            <a
+              href="/privacy-policy"
+              className="font-medium text-sky-400 hover:text-sky-300 underline underline-offset-2 transition-colors"
+            >
+              Open Full Privacy Policy Page
+            </a>
+            <span aria-hidden="true" className="hidden sm:inline text-slate-700">
+              ·
+            </span>
+            <a
+              href="mailto:nexauratech.team@gmail.com"
+              className="text-slate-300 hover:text-white transition-colors"
+            >
+              nexauratech.team@gmail.com
+            </a>
+          </div>
           <button
             type="button"
             onClick={onClose}

@@ -25,6 +25,37 @@ export default defineConfig(() => {
           if (fs.existsSync(distDir) && fs.existsSync(srcAssets)) {
             fs.cpSync(srcAssets, distAssets, {recursive: true, force: true});
           }
+          // Duplicate static legal pages as extensionless .html files so GitHub Pages
+          // returns HTTP 200 OK directly for /privacy-policy, /terms, and /copyright
+          // without issuing a 301 redirect.
+          for (const route of ['privacy-policy', 'terms', 'copyright']) {
+            const nestedHtml = path.join(distDir, route, 'index.html');
+            const flatHtml = path.join(distDir, `${route}.html`);
+            if (fs.existsSync(nestedHtml)) {
+              fs.copyFileSync(nestedHtml, flatHtml);
+            }
+          }
+        },
+      },
+      {
+        name: 'serve-static-legal-pages-dev',
+        apply: 'serve',
+        configureServer(server) {
+          const legalRoutes = new Set(['/privacy-policy', '/privacy-policy/', '/terms', '/terms/', '/copyright', '/copyright/']);
+          server.middlewares.use((req, res, next) => {
+            const reqPath = (req.url || '').split('?')[0];
+            if (legalRoutes.has(reqPath)) {
+              const slug = reqPath.replace(/^\/|\/$/g, '');
+              const htmlPath = path.resolve(__dirname, 'public', slug, 'index.html');
+              if (fs.existsSync(htmlPath)) {
+                res.statusCode = 200;
+                res.setHeader('Content-Type', 'text/html; charset=utf-8');
+                res.end(fs.readFileSync(htmlPath, 'utf-8'));
+                return;
+              }
+            }
+            next();
+          });
         },
       },
     ],

@@ -3,10 +3,10 @@ import { COMPANY_INFO, SOCIAL_LINKS } from '../data/siteData';
 import { SocialIcon, SOCIAL_PLATFORM_STYLES } from './SocialIcons';
 
 interface FooterProps {
-  onOpenPrivacy: () => void;
+  onOpenPrivacy?: () => void;
 }
 
-export function Footer({ onOpenPrivacy }: FooterProps) {
+export function Footer(_props: FooterProps) {
   const currentYear = new Date().getFullYear();
 
   return (
@@ -97,21 +97,40 @@ export function Footer({ onOpenPrivacy }: FooterProps) {
           </div>
         </div>
 
-        {/* Clean Centered Copyright & Privacy Bar */}
-        <div className="pt-6 flex flex-col sm:flex-row items-center justify-center gap-2 sm:gap-4 text-xs text-slate-500">
+        {/* Clean Centered Copyright & Legal Links Bar */}
+        <div className="pt-6 flex flex-col sm:flex-row flex-wrap items-center justify-center gap-2 sm:gap-3.5 text-xs text-slate-500">
           <p>
-            Copyright &copy; {currentYear} {COMPANY_INFO.name} · All Rights Reserved.
+            &copy; {currentYear} Nexaura Tech. All Rights Reserved.
           </p>
           <span aria-hidden="true" className="hidden sm:inline text-slate-700">
             ·
           </span>
-          <button
-            type="button"
-            onClick={onOpenPrivacy}
-            className="text-slate-400 hover:text-sky-400 underline underline-offset-4 decoration-slate-700 hover:decoration-sky-400/60 transition-colors cursor-pointer"
-          >
-            Privacy Policy
-          </button>
+          <div className="flex flex-wrap items-center justify-center gap-x-3.5 gap-y-1.5">
+            <a
+              href="/privacy-policy"
+              className="text-slate-400 hover:text-sky-400 underline underline-offset-4 decoration-slate-700 hover:decoration-sky-400/60 transition-colors"
+            >
+              Privacy Policy
+            </a>
+            <span aria-hidden="true" className="text-slate-700">
+              ·
+            </span>
+            <a
+              href="/terms"
+              className="text-slate-400 hover:text-sky-400 underline underline-offset-4 decoration-slate-700 hover:decoration-sky-400/60 transition-colors"
+            >
+              Terms
+            </a>
+            <span aria-hidden="true" className="text-slate-700">
+              ·
+            </span>
+            <a
+              href="/copyright"
+              className="text-slate-400 hover:text-sky-400 underline underline-offset-4 decoration-slate-700 hover:decoration-sky-400/60 transition-colors"
+            >
+              Copyright
+            </a>
+          </div>
         </div>
       </div>
     </footer>

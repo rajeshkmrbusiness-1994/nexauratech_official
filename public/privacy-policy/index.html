@@ -1,0 +1,873 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Privacy Policy — Nexaura Tech | Nexaura One</title>
+    <link
+      rel="icon"
+      type="image/png"
+      href="/assets/aistudio/nexaura_logo_transparent.png"
+    />
+    <meta
+      name="description"
+      content="Official Privacy Policy for Nexaura One by Nexaura Tech. DPDP Act 2023 compliant covering WhatsApp OTP authentication, billing data security, and account deletion."
+    />
+    <meta name="robots" content="index, follow" />
+    <link rel="canonical" href="https://www.nexauratech.in/privacy-policy" />
+    <meta
+      property="og:title"
+      content="Privacy Policy — Nexaura Tech | Nexaura One"
+    />
+    <meta
+      property="og:description"
+      content="DPDP Act 2023 compliant Privacy Policy for Nexaura One (Business, GST/Non-GST Billing, Inventory, Payroll &amp; Accounting Suite)."
+    />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://www.nexauratech.in/privacy-policy" />
+    <meta name="twitter:card" content="summary" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      :root {
+        --bg: #02050b;
+        --surface: #090f1e;
+        --surface-elevated: #0d162c;
+        --border: rgba(255, 255, 255, 0.09);
+        --text: #e2e8f0;
+        --text-bright: #ffffff;
+        --muted: #94a3b8;
+        --sky: #38bdf8;
+        --indigo: #818cf8;
+        --violet: #a855f7;
+        --fuchsia: #e879f9;
+        --emerald: #34d399;
+      }
+
+      *,
+      *::before,
+      *::after {
+        box-sizing: border-box;
+      }
+
+      html {
+        scroll-behavior: smooth;
+        background: var(--bg);
+        color: var(--text);
+        font-family: 'DM Sans', system-ui, -apple-system, sans-serif;
+        -webkit-font-smoothing: antialiased;
+      }
+
+      body {
+        margin: 0;
+        min-height: 100vh;
+        display: flex;
+        flex-direction: column;
+        background-color: var(--bg);
+        background-image:
+          radial-gradient(ellipse 55% 42% at 15% 0%, rgba(14, 165, 233, 0.16), transparent 65%),
+          radial-gradient(ellipse 50% 45% at 85% 5%, rgba(168, 85, 247, 0.18), transparent 65%),
+          radial-gradient(ellipse 40% 35% at 60% 100%, rgba(236, 72, 153, 0.1), transparent 70%);
+        color: var(--text);
+        line-height: 1.65;
+      }
+
+      a {
+        color: var(--sky);
+        text-decoration: none;
+        transition: color 0.18s ease, border-color 0.18s ease, background 0.18s ease;
+      }
+
+      a:hover {
+        color: #7dd3fc;
+      }
+
+      .brand-gradient {
+        background: linear-gradient(90deg, #38bdf8 0%, #818cf8 48%, #e879f9 100%);
+        -webkit-background-clip: text;
+        background-clip: text;
+        color: transparent;
+      }
+
+      /* Top hairline */
+      .accent-bar {
+        height: 3px;
+        width: 100%;
+        background: linear-gradient(90deg, #0ea5e9, #6366f1, #a855f7, #ec4899);
+      }
+
+      /* Header */
+      .site-header {
+        position: sticky;
+        top: 0;
+        z-index: 40;
+        background: rgba(2, 5, 11, 0.86);
+        backdrop-filter: blur(14px);
+        -webkit-backdrop-filter: blur(14px);
+        border-bottom: 1px solid var(--border);
+      }
+
+      .header-inner {
+        max-width: 1120px;
+        margin: 0 auto;
+        padding: 0.9rem 1.25rem;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 1rem;
+        flex-wrap: wrap;
+      }
+
+      .brand-link {
+        font-family: 'Plus Jakarta Sans', sans-serif;
+        font-weight: 800;
+        font-size: 1.2rem;
+        letter-spacing: -0.02em;
+      }
+
+      .top-nav {
+        display: flex;
+        align-items: center;
+        gap: 0.35rem;
+        flex-wrap: wrap;
+      }
+
+      .top-nav a {
+        color: #cbd5e1;
+        font-size: 0.875rem;
+        font-weight: 500;
+        padding: 0.42rem 0.78rem;
+        border-radius: 8px;
+        border: 1px solid transparent;
+      }
+
+      .top-nav a:hover {
+        color: var(--text-bright);
+        background: rgba(255, 255, 255, 0.05);
+      }
+
+      .top-nav a.active {
+        color: var(--text-bright);
+        background: rgba(56, 189, 248, 0.12);
+        border-color: rgba(56, 189, 248, 0.35);
+      }
+
+      .top-nav a.home-btn {
+        border-color: var(--border);
+        background: rgba(255, 255, 255, 0.03);
+      }
+
+      /* Main layout */
+      main {
+        flex: 1;
+        max-width: 1120px;
+        width: 100%;
+        margin: 0 auto;
+        padding: 3rem 1.25rem 4.5rem;
+      }
+
+      .hero {
+        margin-bottom: 2.5rem;
+        padding-bottom: 2rem;
+        border-bottom: 1px solid var(--border);
+      }
+
+      .eyebrow {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.5rem;
+        font-family: 'JetBrains Mono', monospace;
+        font-size: 0.75rem;
+        font-weight: 500;
+        letter-spacing: 0.04em;
+        text-transform: uppercase;
+        color: var(--emerald);
+        margin: 0 0 0.9rem;
+      }
+
+      h1 {
+        font-family: 'Plus Jakarta Sans', sans-serif;
+        font-size: clamp(2rem, 4.2vw, 3rem);
+        font-weight: 800;
+        letter-spacing: -0.025em;
+        line-height: 1.15;
+        color: var(--text-bright);
+        margin: 0 0 0.85rem;
+      }
+
+      .subtitle {
+        max-width: 68ch;
+        font-size: 1.05rem;
+        color: #cbd5e1;
+        margin: 0 0 1.65rem;
+      }
+
+      .meta-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+        gap: 0.9rem;
+      }
+
+      .meta-card {
+        background: rgba(9, 15, 30, 0.88);
+        border: 1px solid var(--border);
+        border-radius: 12px;
+        padding: 0.95rem 1.1rem;
+      }
+
+      .meta-label {
+        font-size: 0.72rem;
+        font-weight: 600;
+        letter-spacing: 0.05em;
+        text-transform: uppercase;
+        color: var(--muted);
+        margin-bottom: 0.25rem;
+      }
+
+      .meta-value {
+        font-size: 0.92rem;
+        font-weight: 600;
+        color: var(--text-bright);
+      }
+
+      /* Content layout with desktop TOC */
+      .content-grid {
+        display: grid;
+        grid-template-columns: 1fr;
+        gap: 2rem;
+        align-items: start;
+      }
+
+      @media (min-width: 960px) {
+        .content-grid {
+          grid-template-columns: 250px 1fr;
+          gap: 2.5rem;
+        }
+      }
+
+      .toc {
+        background: rgba(9, 15, 30, 0.82);
+        border: 1px solid var(--border);
+        border-radius: 14px;
+        padding: 1.15rem;
+      }
+
+      @media (min-width: 960px) {
+        .toc {
+          position: sticky;
+          top: 5.5rem;
+        }
+      }
+
+      .toc-title {
+        font-family: 'Plus Jakarta Sans', sans-serif;
+        font-size: 0.8rem;
+        font-weight: 700;
+        letter-spacing: 0.05em;
+        text-transform: uppercase;
+        color: var(--muted);
+        margin: 0 0 0.75rem;
+      }
+
+      .toc ol {
+        list-style: none;
+        padding: 0;
+        margin: 0;
+        display: flex;
+        flex-direction: column;
+        gap: 0.35rem;
+      }
+
+      .toc a {
+        display: block;
+        font-size: 0.84rem;
+        color: #cbd5e1;
+        padding: 0.35rem 0.5rem;
+        border-radius: 6px;
+        line-height: 1.35;
+      }
+
+      .toc a:hover {
+        color: var(--text-bright);
+        background: rgba(56, 189, 248, 0.1);
+      }
+
+      .sections {
+        display: flex;
+        flex-direction: column;
+        gap: 1.35rem;
+        min-width: 0;
+      }
+
+      .policy-card {
+        position: relative;
+        overflow: hidden;
+        background: rgba(9, 15, 30, 0.92);
+        border: 1px solid var(--border);
+        border-radius: 16px;
+        padding: 1.65rem 1.75rem;
+        scroll-margin-top: 5.5rem;
+      }
+
+      .policy-card::before {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        height: 2px;
+        background: var(--card-accent, linear-gradient(90deg, #0ea5e9, #6366f1));
+        opacity: 0.9;
+      }
+
+      .accent-sky {
+        --card-accent: linear-gradient(90deg, #38bdf8, #3b82f6);
+      }
+      .accent-violet {
+        --card-accent: linear-gradient(90deg, #818cf8, #a855f7);
+      }
+      .accent-emerald {
+        --card-accent: linear-gradient(90deg, #34d399, #06b6d4);
+      }
+      .accent-fuchsia {
+        --card-accent: linear-gradient(90deg, #a855f7, #ec4899);
+      }
+      .accent-rose {
+        --card-accent: linear-gradient(90deg, #f472b6, #fb7185);
+      }
+      .accent-cyan {
+        --card-accent: linear-gradient(90deg, #22d3ee, #38bdf8);
+      }
+
+      .section-header {
+        display: flex;
+        align-items: baseline;
+        gap: 0.75rem;
+        margin-bottom: 0.85rem;
+      }
+
+      .section-num {
+        font-family: 'JetBrains Mono', monospace;
+        font-size: 0.82rem;
+        font-weight: 500;
+        color: var(--sky);
+        flex-shrink: 0;
+      }
+
+      h2 {
+        font-family: 'Plus Jakarta Sans', sans-serif;
+        font-size: 1.25rem;
+        font-weight: 700;
+        color: var(--text-bright);
+        margin: 0;
+        letter-spacing: -0.015em;
+      }
+
+      .policy-card p {
+        margin: 0 0 0.9rem;
+        color: #cbd5e1;
+        font-size: 0.96rem;
+      }
+
+      .policy-card p:last-child {
+        margin-bottom: 0;
+      }
+
+      .policy-card ul {
+        margin: 0.25rem 0 0.9rem;
+        padding-left: 1.25rem;
+        color: #cbd5e1;
+        font-size: 0.95rem;
+      }
+
+      .policy-card li {
+        margin-bottom: 0.45rem;
+      }
+
+      .policy-card li:last-child {
+        margin-bottom: 0;
+      }
+
+      .policy-card strong {
+        color: var(--text-bright);
+        font-weight: 600;
+      }
+
+      .highlight-box {
+        margin-top: 1rem;
+        padding: 1rem 1.15rem;
+        border-radius: 12px;
+        background: rgba(16, 185, 129, 0.08);
+        border: 1px solid rgba(52, 211, 153, 0.28);
+        font-size: 0.92rem;
+        color: #d1fae5;
+      }
+
+      .highlight-box strong {
+        color: #ffffff;
+      }
+
+      .deletion-box {
+        margin-top: 1rem;
+        padding: 1.1rem 1.2rem;
+        border-radius: 12px;
+        background: rgba(56, 189, 248, 0.08);
+        border: 1px solid rgba(56, 189, 248, 0.3);
+        font-size: 0.93rem;
+        color: #e0f2fe;
+      }
+
+      .contact-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+        gap: 0.95rem;
+        margin-top: 1rem;
+      }
+
+      .contact-item {
+        display: flex;
+        align-items: center;
+        gap: 0.85rem;
+        padding: 0.95rem 1.05rem;
+        border-radius: 12px;
+        background: #060b16;
+        border: 1px solid var(--border);
+        color: var(--text-bright);
+      }
+
+      .contact-item:hover {
+        border-color: rgba(56, 189, 248, 0.5);
+        color: var(--text-bright);
+      }
+
+      .contact-item.phone:hover {
+        border-color: rgba(52, 211, 153, 0.5);
+      }
+
+      .contact-icon {
+        width: 38px;
+        height: 38px;
+        border-radius: 9px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        flex-shrink: 0;
+        background: rgba(56, 189, 248, 0.12);
+        color: var(--sky);
+      }
+
+      .contact-item.phone .contact-icon {
+        background: rgba(52, 211, 153, 0.12);
+        color: var(--emerald);
+      }
+
+      .contact-meta {
+        min-width: 0;
+      }
+
+      .contact-label {
+        font-size: 0.72rem;
+        color: var(--muted);
+        display: block;
+      }
+
+      .contact-val {
+        font-size: 0.92rem;
+        font-weight: 600;
+        word-break: break-all;
+      }
+
+      /* Footer */
+      footer {
+        border-top: 1px solid var(--border);
+        background: #02050b;
+        padding: 1.75rem 1.25rem;
+      }
+
+      .footer-inner {
+        max-width: 1120px;
+        margin: 0 auto;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 0.75rem;
+        text-align: center;
+        font-size: 0.82rem;
+        color: var(--muted);
+      }
+
+      .footer-links {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 0.5rem 1.25rem;
+      }
+
+      .footer-links a {
+        color: #cbd5e1;
+      }
+
+      .footer-links a:hover {
+        color: var(--sky);
+      }
+
+      @media (max-width: 640px) {
+        main {
+          padding: 2rem 1rem 3.5rem;
+        }
+        .policy-card {
+          padding: 1.3rem 1.15rem;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="accent-bar" aria-hidden="true"></div>
+
+    <header class="site-header">
+      <div class="header-inner">
+        <a href="/" class="brand-link brand-gradient">Nexaura Tech</a>
+        <nav class="top-nav" aria-label="Legal navigation">
+          <a href="/privacy-policy" class="active" aria-current="page">Privacy Policy</a>
+          <a href="/terms">Terms</a>
+          <a href="/copyright">Copyright</a>
+          <a href="/" class="home-btn">&larr; Home</a>
+        </nav>
+      </div>
+    </header>
+
+    <main>
+      <section class="hero">
+        <p class="eyebrow">
+          <svg
+            width="15"
+            height="15"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            aria-hidden="true"
+          >
+            <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
+            <path d="m9 12 2 2 4-4" />
+          </svg>
+          <span>DPDP Act 2023 Compliant</span>
+        </p>
+        <h1>Privacy <span class="brand-gradient">Policy</span></h1>
+        <p class="subtitle">
+          This Privacy Policy describes how <strong>Nexaura Tech</strong> collects, uses,
+          stores, protects, and deletes personal and business information for
+          <strong>Nexaura One</strong>—our Business, GST/Non-GST Billing, Inventory, Payroll
+          &amp; Accounting Suite.
+        </p>
+
+        <div class="meta-grid">
+          <div class="meta-card">
+            <div class="meta-label">Company / Data Fiduciary</div>
+            <div class="meta-value">Nexaura Tech</div>
+          </div>
+          <div class="meta-card">
+            <div class="meta-label">Product Covered</div>
+            <div class="meta-value">Nexaura One Suite</div>
+          </div>
+          <div class="meta-card">
+            <div class="meta-label">Effective Date</div>
+            <div class="meta-value">December 2026</div>
+          </div>
+          <div class="meta-card">
+            <div class="meta-label">Compliance Standard</div>
+            <div class="meta-value">India DPDP Act 2023</div>
+          </div>
+        </div>
+      </section>
+
+      <div class="content-grid">
+        <aside class="toc" aria-label="On this page">
+          <p class="toc-title">On This Page</p>
+          <ol>
+            <li><a href="#dpdp-compliance">1. DPDP Act 2023 Compliance</a></li>
+            <li><a href="#information-collected">2. Information We Collect</a></li>
+            <li><a href="#whatsapp-otp">3. How We Use Information &amp; WhatsApp OTP</a></li>
+            <li><a href="#security-isolation">4. Data Storage &amp; Security</a></li>
+            <li><a href="#user-rights-deletion">5. User Rights &amp; Data Deletion</a></li>
+            <li><a href="#grievance-contact">6. Grievance Officer &amp; Contact</a></li>
+          </ol>
+        </aside>
+
+        <div class="sections">
+          <!-- Section 1 -->
+          <article id="dpdp-compliance" class="policy-card accent-sky">
+            <div class="section-header">
+              <span class="section-num">01</span>
+              <h2>Privacy Policy &amp; DPDP Act 2023 Compliance</h2>
+            </div>
+            <p>
+              <strong>Nexaura Tech</strong> is committed to safeguarding
+              the privacy and confidentiality of businesses, owners, staff, and customers using
+              <strong>Nexaura One</strong> (Business, GST/Non-GST Billing, Inventory, Payroll
+              &amp; Accounting Suite).
+            </p>
+            <p>
+              Under India's <strong>Digital Personal Data Protection (DPDP) Act, 2023</strong>,
+              Nexaura Tech acts strictly as a <strong>Data Fiduciary</strong> solely for
+              the following lawful and limited purposes:
+            </p>
+            <ul>
+              <li>User and business account registration and identity verification</li>
+              <li>GST and Non-GST billing, invoicing, inventory, payroll, and accounting workflows</li>
+              <li>Statutory GST compliance and record keeping required by law</li>
+              <li>Customer support, service reliability, and security administration</li>
+            </ul>
+            <div class="highlight-box">
+              <strong>Zero Data Selling Commitment:</strong> We <strong>never sell, rent, trade,
+              or monetize</strong> your personal details, phone numbers, GST records, or
+              customer billing data to third-party advertisers, brokers, or marketing networks.
+            </div>
+          </article>
+
+          <!-- Section 2 -->
+          <article id="information-collected" class="policy-card accent-violet">
+            <div class="section-header">
+              <span class="section-num">02</span>
+              <h2>Information We Collect</h2>
+            </div>
+            <p>
+              Depending on the features you enable within <strong>Nexaura One</strong>, we may
+              collect and process the following categories of information:
+            </p>
+            <ul>
+              <li>
+                <strong>Identity &amp; Account Details:</strong> Business or shop name, owner
+                name, email address, and mobile / WhatsApp number used for account registration
+                and OTP authentication.
+              </li>
+              <li>
+                <strong>Business &amp; Tax Registration Details:</strong> GSTIN, MSME / Udyam
+                registration details, business address, invoice prefixes, and statutory billing
+                configuration you provide.
+              </li>
+              <li>
+                <strong>Operational Business Records:</strong> GST / Non-GST invoices, customer
+                and vendor ledger entries, product catalog, inventory stock movements, purchase
+                entries, expenses, and employee payroll records entered by you or your authorized
+                staff.
+              </li>
+              <li>
+                <strong>Device Security Metadata:</strong> Application lock settings such as
+                MPIN verification hashes and biometric lock preference flags. Raw fingerprint or
+                face biometric templates remain strictly on your device operating system and are
+                never uploaded to our servers.
+              </li>
+            </ul>
+          </article>
+
+          <!-- Section 3 -->
+          <article id="whatsapp-otp" class="policy-card accent-emerald">
+            <div class="section-header">
+              <span class="section-num">03</span>
+              <h2>How We Use Information &amp; WhatsApp OTP Authentication</h2>
+            </div>
+            <p>We use the information you provide strictly to operate and support Nexaura One:</p>
+            <ul>
+              <li>
+                <strong>Official Meta WhatsApp Business Cloud API OTP Delivery:</strong> When you
+                log in, register a new account, or verify sensitive actions, we send one-time
+                <strong>6-digit OTP verification codes</strong> to your registered mobile/WhatsApp
+                number through the <strong>official Meta WhatsApp Business Cloud API</strong>.
+                These messages are strictly transactional authentication messages—not promotional
+                or spam messages.
+              </li>
+              <li>
+                <strong>Invoice &amp; Compliance Generation:</strong> Generating accurate GST and
+                Non-GST tax invoices, payment receipts, inventory summaries, and payroll reports
+                for your business operations.
+              </li>
+              <li>
+                <strong>Cloud Backup &amp; Multi-Device Sync:</strong> Securely backing up and
+                synchronizing your business records across authorized devices so your data stays
+                accessible when switching or upgrading hardware.
+              </li>
+              <li>
+                <strong>Customer Support &amp; System Integrity:</strong> Responding to technical
+                inquiries, diagnosing service issues, preventing unauthorized logins, and
+                communicating important service or policy updates.
+              </li>
+            </ul>
+            <p>
+              Phone numbers submitted for WhatsApp OTP verification are transmitted only to Meta's
+              official Cloud API solely to deliver the requested 6-digit verification code and
+              are subject to Meta's applicable data processing terms.
+            </p>
+          </article>
+
+          <!-- Section 4 -->
+          <article id="security-isolation" class="policy-card accent-cyan">
+            <div class="section-header">
+              <span class="section-num">04</span>
+              <h2>Data Storage, Security &amp; Multi-Tenant Isolation</h2>
+            </div>
+            <p>
+              We employ modern technical and organizational safeguards designed to protect business
+              and personal records from unauthorized access, alteration, loss, or disclosure:
+            </p>
+            <ul>
+              <li>
+                <strong>Strict Multi-Tenant Isolation:</strong> Every business account operates
+                inside a logically isolated workspace. Tenant-scoped access rules ensure that one
+                business can never view, query, or modify another business's invoices, inventory,
+                payroll, or customer records.
+              </li>
+              <li>
+                <strong>Encrypted Credentials &amp; Transport:</strong> All communications
+                between your app/browser and our cloud services are encrypted using HTTPS/TLS.
+                Authentication tokens, passwords, and MPIN values are protected using modern
+                cryptographic hashing and encrypted storage.
+              </li>
+              <li>
+                <strong>Signed Invoice Verification:</strong> Invoices generated by Nexaura One
+                support integrity and signed verification mechanisms to help safeguard billing
+                records against tampering.
+              </li>
+              <li>
+                <strong>Least-Privilege Access:</strong> Internal administrative access is
+                restricted strictly to authorized personnel on a need-to-know basis for support,
+                reliability, and legal compliance.
+              </li>
+            </ul>
+          </article>
+
+          <!-- Section 5 -->
+          <article id="user-rights-deletion" class="policy-card accent-fuchsia">
+            <div class="section-header">
+              <span class="section-num">05</span>
+              <h2>User Rights, Data Deletion &amp; Account Removal</h2>
+            </div>
+            <p>
+              In accordance with the <strong>DPDP Act 2023</strong>, Meta App Review policies, and
+              Google Play Data Safety requirements, you retain full control over your personal and
+              business data, including the right to:
+            </p>
+            <ul>
+              <li>Access a summary and copy of the personal/business data associated with your account</li>
+              <li>Request correction or updating of inaccurate account or registration details</li>
+              <li>Withdraw consent for optional processing or WhatsApp OTP communications</li>
+              <li>Export your operational records (invoices, inventory, ledgers, and payroll)</li>
+              <li>Request permanent deletion of your account and associated personal data</li>
+            </ul>
+
+            <div class="deletion-box">
+              <strong>How to Export Data or Request Permanent Account &amp; Data Deletion:</strong>
+              <br />
+              Send an email to
+              <a
+                href="mailto:nexauratech.team@gmail.com?subject=Nexaura%20One%20-%20Account%20%26%20Data%20Deletion%20Request"
+                style="font-weight: 600; text-decoration: underline;"
+                >nexauratech.team@gmail.com</a
+              >
+              from your registered email address with the subject line
+              <em>&ldquo;Data Deletion Request&rdquo;</em> or <em>&ldquo;Data Export Request&rdquo;</em>,
+              including your registered business name and mobile number for ownership verification.
+              Once verified, your account and non-statutory personal data will be permanently
+              removed from active production systems (except records strictly required to be
+              retained by applicable Indian tax or statutory law).
+            </div>
+          </article>
+
+          <!-- Section 6 -->
+          <article id="grievance-contact" class="policy-card accent-rose">
+            <div class="section-header">
+              <span class="section-num">06</span>
+              <h2>Grievance Officer &amp; Contact Info</h2>
+            </div>
+            <p>
+              If you have any questions about this Privacy Policy, wish to exercise your rights
+              under the DPDP Act 2023, or need assistance with data export, account deletion, or
+              privacy concerns related to <strong>Nexaura One</strong>, please contact our
+              Grievance Officer &amp; Support Desk:
+            </p>
+
+            <div class="contact-grid">
+              <a
+                href="mailto:nexauratech.team@gmail.com"
+                class="contact-item"
+                aria-label="Email Grievance Officer at nexauratech.team@gmail.com"
+              >
+                <span class="contact-icon" aria-hidden="true">
+                  <svg
+                    width="18"
+                    height="18"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  >
+                    <rect width="20" height="16" x="2" y="4" rx="2" />
+                    <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7" />
+                  </svg>
+                </span>
+                <span class="contact-meta">
+                  <span class="contact-label">Grievance &amp; Support Email</span>
+                  <span class="contact-val">nexauratech.team@gmail.com</span>
+                </span>
+              </a>
+
+              <a
+                href="tel:+919789270232"
+                class="contact-item phone"
+                aria-label="Call Customer Care at +91 97892 70232"
+              >
+                <span class="contact-icon" aria-hidden="true">
+                  <svg
+                    width="18"
+                    height="18"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  >
+                    <path
+                      d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"
+                    />
+                  </svg>
+                </span>
+                <span class="contact-meta">
+                  <span class="contact-label">Customer Care Phone (Voice Call)</span>
+                  <span class="contact-val">+91 97892 70232</span>
+                </span>
+              </a>
+            </div>
+
+            <p style="margin-top: 1.1rem; font-size: 0.88rem; color: #94a3b8;">
+              Note: +91 97892 70232 is our standard voice call line for customer care and is not
+              used for WhatsApp chats. We may update this Privacy Policy from time to time; any
+              revisions will be reflected on this page with an updated effective date.
+            </p>
+          </article>
+        </div>
+      </div>
+    </main>
+
+    <footer>
+      <div class="footer-inner">
+        <div class="footer-links">
+          <a href="/">Home</a>
+          <a href="/privacy-policy">Privacy Policy</a>
+          <a href="/terms">Terms of Service</a>
+          <a href="/copyright">Copyright Notice</a>
+        </div>
+        <p style="margin: 0;">&copy; 2026 Nexaura Tech. All Rights Reserved.</p>
+      </div>
+    </footer>
+  </body>
+</html>
