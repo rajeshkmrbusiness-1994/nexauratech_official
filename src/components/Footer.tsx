@@ -1,6 +1,6 @@
-import { Mail } from 'lucide-react';
+import { Mail, Phone } from 'lucide-react';
 import { COMPANY_INFO, SOCIAL_LINKS } from '../data/siteData';
-import { SocialIcon, SOCIAL_PLATFORM_STYLES, WhatsAppIcon } from './SocialIcons';
+import { SocialIcon, SOCIAL_PLATFORM_STYLES } from './SocialIcons';
 
 interface FooterProps {
   onOpenPrivacy: () => void;
@@ -68,14 +68,12 @@ export function Footer({ onOpenPrivacy }: FooterProps) {
               <Mail className="w-4 h-4" aria-hidden="true" />
             </a>
             <a
-              href={COMPANY_INFO.whatsappUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              aria-label={`Chat on WhatsApp at ${COMPANY_INFO.whatsappDisplay}`}
+              href={COMPANY_INFO.phoneUrl}
+              aria-label={`Call ${COMPANY_INFO.phoneDisplay}`}
               className="inline-flex items-center justify-center w-10 h-10 rounded-lg bg-[#090F1E] border border-white/[0.08] text-emerald-400 hover:text-white hover:border-emerald-400/60 hover:bg-emerald-500/20 transition-all"
-              title={`WhatsApp · ${COMPANY_INFO.whatsappDisplay}`}
+              title={`Call · ${COMPANY_INFO.phoneDisplay}`}
             >
-              <WhatsAppIcon className="w-4 h-4" />
+              <Phone className="w-4 h-4" aria-hidden="true" />
             </a>
             {SOCIAL_LINKS.map((social) => {
               const style = SOCIAL_PLATFORM_STYLES[social.id];

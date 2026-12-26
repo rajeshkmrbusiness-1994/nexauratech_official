@@ -11,9 +11,9 @@ import { ServicesCarouselSection } from './components/ServicesCarouselSection';
 import { InteractiveQAExplorer } from './components/InteractiveQAExplorer';
 import { TemplatesCarouselSection } from './components/TemplatesCarouselSection';
 import { ContactSection } from './components/ContactSection';
+import { Phone } from 'lucide-react';
 import { Footer } from './components/Footer';
 import { PrivacyPolicyModal } from './components/PrivacyPolicyModal';
-import { WhatsAppIcon } from './components/SocialIcons';
 import { COMPANY_INFO, type HeroSlide } from './data/siteData';
 
 export default function App() {
@@ -98,14 +98,12 @@ export default function App() {
       />
 
       <a
-        href={COMPANY_INFO.whatsappUrl}
-        target="_blank"
-        rel="noopener noreferrer"
-        aria-label={`Chat with ${COMPANY_INFO.name} on WhatsApp (${COMPANY_INFO.whatsappDisplay})`}
-        title={`WhatsApp · ${COMPANY_INFO.whatsappDisplay}`}
+        href={COMPANY_INFO.phoneUrl}
+        aria-label={`Call ${COMPANY_INFO.name} (${COMPANY_INFO.phoneDisplay})`}
+        title={`Call · ${COMPANY_INFO.phoneDisplay}`}
         className="fixed bottom-5 right-5 z-40 inline-flex items-center justify-center w-13 h-13 rounded-full bg-gradient-to-br from-emerald-400 to-green-600 text-white shadow-[0_10px_30px_-4px_rgba(16,185,129,0.65)] ring-1 ring-white/25 hover:scale-105 hover:from-emerald-300 hover:to-green-500 active:scale-95 transition-all"
       >
-        <WhatsAppIcon className="w-6 h-6" />
+        <Phone className="w-5 h-5" aria-hidden="true" />
       </a>
     </div>
   );

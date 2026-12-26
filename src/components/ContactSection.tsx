@@ -6,12 +6,13 @@ import {
   Copy,
   Loader2,
   Mail,
+  Phone,
   Send,
   ShieldCheck,
   X,
 } from 'lucide-react';
 import { COMPANY_INFO, SOCIAL_LINKS } from '../data/siteData';
-import { SocialIcon, SOCIAL_PLATFORM_STYLES, WhatsAppIcon } from './SocialIcons';
+import { SocialIcon, SOCIAL_PLATFORM_STYLES } from './SocialIcons';
 import { handleSpotlightMove } from '../utils/spotlight';
 
 interface ContactSectionProps {
@@ -67,7 +68,7 @@ export function ContactSection({
   const [submitting, setSubmitting] = useState(false);
   const [submitError, setSubmitError] = useState<string | null>(null);
   const [copiedField, setCopiedField] = useState<
-    'primaryEmail' | 'email' | 'whatsapp' | 'gstin' | null
+    'primaryEmail' | 'email' | 'phone' | 'gstin' | null
   >(null);
 
   const handleChange = (field: keyof FormValues, value: string) => {
@@ -178,7 +179,7 @@ export function ContactSection({
   };
 
   const handleCopy = async (
-    field: 'primaryEmail' | 'email' | 'whatsapp' | 'gstin',
+    field: 'primaryEmail' | 'email' | 'phone' | 'gstin',
     text: string
   ) => {
     try {
@@ -292,26 +293,24 @@ export function ContactSection({
                 </div>
               </div>
 
-              {/* Direct Business WhatsApp */}
+              {/* Direct Phone Call */}
               <div className="pt-4 border-t border-slate-800/90">
-                <p className="text-xs font-medium text-slate-400">WhatsApp Business</p>
+                <p className="text-xs font-medium text-slate-400">Phone</p>
                 <div className="mt-2 flex items-center gap-3 flex-wrap">
                   <a
-                    href={COMPANY_INFO.whatsappUrl}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    aria-label={`Chat with Nexaura Tech on WhatsApp at ${COMPANY_INFO.whatsappDisplay}`}
+                    href={COMPANY_INFO.phoneUrl}
+                    aria-label={`Call Nexaura Tech at ${COMPANY_INFO.phoneDisplay}`}
                     className="inline-flex items-center gap-2 text-base font-semibold text-white hover:text-emerald-400 transition-colors"
                   >
-                    <WhatsAppIcon className="w-4.5 h-4.5 text-emerald-400 shrink-0" />
-                    <span className="tabular-nums">{COMPANY_INFO.whatsappDisplay}</span>
+                    <Phone className="w-4 h-4 text-emerald-400 shrink-0" aria-hidden="true" />
+                    <span className="tabular-nums">{COMPANY_INFO.phoneDisplay}</span>
                   </a>
                   <button
                     type="button"
-                    onClick={() => handleCopy('whatsapp', COMPANY_INFO.whatsappDisplay)}
+                    onClick={() => handleCopy('phone', COMPANY_INFO.phoneDisplay)}
                     className="inline-flex items-center gap-1 min-h-9 px-2.5 py-1 text-xs font-medium text-slate-200 bg-slate-900 border border-slate-700 hover:border-slate-500 rounded cursor-pointer transition-colors"
                   >
-                    {copiedField === 'whatsapp' ? (
+                    {copiedField === 'phone' ? (
                       <>
                         <Check className="w-3.5 h-3.5 text-emerald-400" aria-hidden="true" />
                         <span>Copied</span>
