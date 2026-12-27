@@ -1,0 +1,256 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Refund &amp; Cancellation Policy — Nexaura Tech | Nexaura One</title>
+    <link
+      rel="icon"
+      type="image/png"
+      href="/assets/aistudio/nexaura_logo_transparent.png"
+    />
+    <meta
+      name="description"
+      content="Official Refund &amp; Cancellation Policy for Nexaura One SaaS subscriptions by Nexaura Tech. Transparent 5–7 business day refund terms for Razorpay payments."
+    />
+    <meta name="robots" content="index, follow" />
+    <link rel="canonical" href="https://www.nexauratech.in/refund-policy" />
+    <meta
+      property="og:title"
+      content="Refund &amp; Cancellation Policy — Nexaura Tech | Nexaura One"
+    />
+    <meta
+      property="og:description"
+      content="Digital SaaS subscription cancellation and refund policy for Nexaura One by Nexaura Tech."
+    />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://www.nexauratech.in/refund-policy" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      :root {
+        --bg: #02050b;
+        --border: rgba(255, 255, 255, 0.09);
+        --text: #e2e8f0;
+        --text-bright: #ffffff;
+        --muted: #94a3b8;
+        --sky: #38bdf8;
+        --emerald: #34d399;
+      }
+      *, *::before, *::after { box-sizing: border-box; }
+      html {
+        scroll-behavior: smooth;
+        background: var(--bg);
+        color: var(--text);
+        font-family: 'DM Sans', system-ui, -apple-system, sans-serif;
+        -webkit-font-smoothing: antialiased;
+      }
+      body {
+        margin: 0; min-height: 100vh; display: flex; flex-direction: column;
+        background-color: var(--bg);
+        background-image:
+          radial-gradient(ellipse 55% 42% at 15% 0%, rgba(14, 165, 233, 0.16), transparent 65%),
+          radial-gradient(ellipse 50% 45% at 85% 5%, rgba(52, 211, 153, 0.14), transparent 65%);
+        line-height: 1.65;
+      }
+      a { color: var(--sky); text-decoration: none; transition: all 0.18s ease; }
+      a:hover { color: #7dd3fc; }
+      .brand-gradient {
+        background: linear-gradient(90deg, #38bdf8 0%, #818cf8 48%, #e879f9 100%);
+        -webkit-background-clip: text; background-clip: text; color: transparent;
+      }
+      .accent-bar { height: 3px; width: 100%; background: linear-gradient(90deg, #0ea5e9, #6366f1, #a855f7, #ec4899); }
+      .site-header {
+        position: sticky; top: 0; z-index: 40;
+        background: rgba(2, 5, 11, 0.88);
+        backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);
+        border-bottom: 1px solid var(--border);
+      }
+      .header-inner {
+        max-width: 1200px; margin: 0 auto; padding: 0.9rem 1.25rem;
+        display: flex; align-items: center; justify-content: space-between; gap: 1rem; flex-wrap: wrap;
+      }
+      .brand-link { font-family: 'Plus Jakarta Sans', sans-serif; font-weight: 800; font-size: 1.2rem; letter-spacing: -0.02em; }
+      .top-nav { display: flex; align-items: center; gap: 0.3rem; flex-wrap: wrap; }
+      .top-nav a { color: #cbd5e1; font-size: 0.85rem; font-weight: 500; padding: 0.4rem 0.72rem; border-radius: 8px; border: 1px solid transparent; white-space: nowrap; }
+      .top-nav a:hover { color: var(--text-bright); background: rgba(255, 255, 255, 0.05); }
+      .top-nav a.active { color: var(--text-bright); background: rgba(52, 211, 153, 0.14); border-color: rgba(52, 211, 153, 0.4); }
+      .top-nav a.home-btn { border-color: var(--border); background: rgba(255, 255, 255, 0.03); }
+      main { flex: 1; max-width: 920px; width: 100%; margin: 0 auto; padding: 3rem 1.25rem 4.5rem; }
+      .hero { margin-bottom: 2.25rem; padding-bottom: 1.75rem; border-bottom: 1px solid var(--border); }
+      .eyebrow {
+        font-family: 'JetBrains Mono', monospace; font-size: 0.75rem; font-weight: 500;
+        letter-spacing: 0.04em; text-transform: uppercase; color: var(--emerald); margin: 0 0 0.8rem;
+      }
+      h1 {
+        font-family: 'Plus Jakarta Sans', sans-serif; font-size: clamp(2rem, 4.2vw, 2.9rem);
+        font-weight: 800; letter-spacing: -0.025em; line-height: 1.15; color: var(--text-bright); margin: 0 0 0.8rem;
+      }
+      .subtitle { max-width: 68ch; font-size: 1.02rem; color: #cbd5e1; margin: 0; }
+      .sections { display: flex; flex-direction: column; gap: 1.25rem; }
+      .policy-card {
+        position: relative; overflow: hidden; background: rgba(9, 15, 30, 0.92);
+        border: 1px solid var(--border); border-radius: 16px; padding: 1.55rem 1.65rem;
+      }
+      .policy-card::before {
+        content: ''; position: absolute; top: 0; left: 0; right: 0; height: 2px;
+        background: var(--card-accent, linear-gradient(90deg, #34d399, #0ea5e9));
+      }
+      .section-header { display: flex; align-items: baseline; gap: 0.75rem; margin-bottom: 0.75rem; }
+      .section-num { font-family: 'JetBrains Mono', monospace; font-size: 0.82rem; color: var(--emerald); }
+      h2 { font-family: 'Plus Jakarta Sans', sans-serif; font-size: 1.2rem; font-weight: 700; color: var(--text-bright); margin: 0; }
+      .policy-card p { margin: 0 0 0.85rem; color: #cbd5e1; font-size: 0.95rem; }
+      .policy-card p:last-child { margin-bottom: 0; }
+      .policy-card ul { margin: 0.25rem 0 0.85rem; padding-left: 1.25rem; color: #cbd5e1; font-size: 0.94rem; }
+      .policy-card li { margin-bottom: 0.45rem; }
+      .policy-card strong { color: var(--text-bright); }
+      .highlight-box {
+        margin-top: 0.95rem; padding: 1rem 1.15rem; border-radius: 12px;
+        background: rgba(52, 211, 153, 0.08); border: 1px solid rgba(52, 211, 153, 0.3);
+        font-size: 0.93rem; color: #d1fae5;
+      }
+      .contact-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 0.95rem; margin-top: 0.95rem; }
+      .contact-item {
+        display: flex; align-items: center; gap: 0.85rem; padding: 0.95rem 1.05rem;
+        border-radius: 12px; background: #060b16; border: 1px solid var(--border); color: var(--text-bright);
+      }
+      .contact-item:hover { border-color: rgba(56, 189, 248, 0.5); color: var(--text-bright); }
+      .contact-item.phone:hover { border-color: rgba(52, 211, 153, 0.5); }
+      .contact-label { font-size: 0.72rem; color: var(--muted); display: block; }
+      .contact-val { font-size: 0.92rem; font-weight: 600; word-break: break-all; }
+      footer { border-top: 1px solid var(--border); background: #02050b; padding: 2rem 1.25rem; }
+      .footer-inner {
+        max-width: 1200px; margin: 0 auto; display: flex; flex-direction: column;
+        align-items: center; gap: 0.85rem; text-align: center; font-size: 0.82rem; color: var(--muted);
+      }
+      .footer-links { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.5rem 1.25rem; }
+      .footer-links a { color: #cbd5e1; }
+      .footer-links a:hover { color: var(--sky); }
+    </style>
+  </head>
+  <body>
+    <div class="accent-bar" aria-hidden="true"></div>
+    <header class="site-header">
+      <div class="header-inner">
+        <a href="/" class="brand-link brand-gradient">Nexaura Tech</a>
+        <nav class="top-nav" aria-label="Primary navigation">
+          <a href="/nexaura-one">Products</a>
+          <a href="/privacy-policy">Privacy Policy</a>
+          <a href="/terms">Terms</a>
+          <a href="/refund-policy" class="active" aria-current="page">Refund Policy</a>
+          <a href="/contact">Contact Us</a>
+          <a href="/" class="home-btn">&larr; Home</a>
+        </nav>
+      </div>
+    </header>
+
+    <main>
+      <section class="hero">
+        <p class="eyebrow">Digital SaaS Subscription Terms · Effective December 2026</p>
+        <h1>Refund &amp; <span class="brand-gradient">Cancellation Policy</span></h1>
+        <p class="subtitle">
+          This Refund &amp; Cancellation Policy applies to all digital SaaS subscriptions for
+          <strong>Nexaura One</strong> purchased from <strong>Nexaura Tech</strong>
+          in Indian Rupees (INR) via Razorpay.
+        </p>
+      </section>
+
+      <div class="sections">
+        <article class="policy-card">
+          <div class="section-header"><span class="section-num">01</span><h2>Subscription Cancellation Policy</h2></div>
+          <p>
+            Users can <strong>cancel auto-renewal or stop renewing anytime</strong> directly from
+            the <strong>Nexaura One</strong> app settings or by contacting our support team.
+          </p>
+          <ul>
+            <li>There are no cancellation fees or lock-in contracts.</li>
+            <li>When you cancel, your paid subscription access continues uninterrupted until the end of your active billing cycle (30 days for monthly plans or 365 days for yearly plans).</li>
+            <li>After the active cycle ends, your account will not be billed again unless you choose to renew.</li>
+          </ul>
+        </article>
+
+        <article class="policy-card" style="--card-accent: linear-gradient(90deg, #38bdf8, #6366f1);">
+          <div class="section-header"><span class="section-num">02</span><h2>Duplicate Charges &amp; Failed Activations</h2></div>
+          <p>
+            If your bank account or UPI wallet is charged twice for the same subscription, or if a
+            verified payment fails to activate your Nexaura One plan due to a technical issue:
+          </p>
+          <div class="highlight-box">
+            <strong>100% Refund Guarantee:</strong> Duplicate charges or failed-activation payments
+            are <strong>refunded 100% within 5–7 business days</strong> to your original payment
+            method (UPI, Debit/Credit Card, or Net Banking) upon verification through Razorpay.
+          </div>
+        </article>
+
+        <article class="policy-card" style="--card-accent: linear-gradient(90deg, #a855f7, #ec4899);">
+          <div class="section-header"><span class="section-num">03</span><h2>How to Request a Refund (7-Day Window)</h2></div>
+          <p>
+            Refund requests for <strong>unused or erroneous charges</strong> can be submitted
+            <strong>within 7 days</strong> of the transaction date by emailing either address
+            below with your <strong>Razorpay payment transaction ID</strong>:
+          </p>
+          <ul>
+            <li>Registered email address and mobile number linked to your Nexaura One account</li>
+            <li>Business / shop name and selected plan (Basic, Pro, or Ultra Pro)</li>
+            <li>Payment date, amount (₹), and <strong>Razorpay Payment / Transaction ID</strong> (e.g., <code>pay_...</code>)</li>
+            <li>Brief reason for the refund request</li>
+          </ul>
+          <p>
+            Approved refunds are initiated back to the original payment method used at checkout
+            and typically settle within <strong>5–7 business days</strong> depending on your bank
+            or UPI provider.
+          </p>
+        </article>
+
+        <article class="policy-card" style="--card-accent: linear-gradient(90deg, #f472b6, #fb7185);">
+          <div class="section-header"><span class="section-num">04</span><h2>Free Trial &amp; Non-Refundable Periods</h2></div>
+          <ul>
+            <li>Every new business receives a <strong>14-day Free Trial (₹0)</strong> to evaluate Nexaura One before subscribing.</li>
+            <li>Because digital software access is delivered immediately upon payment, partial refunds are generally not issued for remaining days in an already-used active billing period once the 7-day request window has passed—except in cases of duplicate or failed-activation charges.</li>
+          </ul>
+        </article>
+
+        <article class="policy-card" style="--card-accent: linear-gradient(90deg, #22d3ee, #34d399);">
+          <div class="section-header"><span class="section-num">05</span><h2>Submit a Cancellation or Refund Request</h2></div>
+          <div class="contact-grid">
+            <a href="mailto:info@nexauratech.in?subject=Nexaura%20One%20-%20Refund%20Request" class="contact-item">
+              <span>
+                <span class="contact-label">Official Support Email</span>
+                <span class="contact-val">info@nexauratech.in</span>
+              </span>
+            </a>
+            <a href="mailto:nexauratech.team@gmail.com?subject=Nexaura%20One%20-%20Refund%20Request" class="contact-item">
+              <span>
+                <span class="contact-label">Billing &amp; Support Email</span>
+                <span class="contact-val">nexauratech.team@gmail.com</span>
+              </span>
+            </a>
+            <a href="tel:+919789270232" class="contact-item phone">
+              <span>
+                <span class="contact-label">Customer Care (Mon–Sat, 9:30 AM – 6:30 PM IST)</span>
+                <span class="contact-val">+91 97892 70232</span>
+              </span>
+            </a>
+          </div>
+        </article>
+      </div>
+    </main>
+
+    <footer>
+      <div class="footer-inner">
+        <div class="footer-links">
+          <a href="/nexaura-one">Nexaura One</a>
+          <a href="/privacy-policy">Privacy Policy</a>
+          <a href="/terms">Terms &amp; Conditions</a>
+          <a href="/refund-policy">Refund &amp; Cancellation Policy</a>
+          <a href="/contact">Contact Us</a>
+        </div>
+        <p style="margin: 0;">&copy; 2026 Nexaura Tech. All Rights Reserved.</p>
+      </div>
+    </footer>
+  </body>
+</html>

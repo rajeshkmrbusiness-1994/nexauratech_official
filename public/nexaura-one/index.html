@@ -1,0 +1,593 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Nexaura One — GST Billing, Inventory, Payroll &amp; Pricing | Nexaura Tech</title>
+    <link
+      rel="icon"
+      type="image/png"
+      href="/assets/aistudio/nexaura_logo_transparent.png"
+    />
+    <meta
+      name="description"
+      content="Nexaura One by Nexaura Tech — All-in-One Business, GST/Non-GST Billing, Inventory, Payroll &amp; Accounting Suite. Transparent INR plans starting at ₹149/month via Razorpay."
+    />
+    <meta name="robots" content="index, follow" />
+    <link rel="canonical" href="https://www.nexauratech.in/nexaura-one" />
+    <meta
+      property="og:title"
+      content="Nexaura One — Product &amp; Pricing | Nexaura Tech"
+    />
+    <meta
+      property="og:description"
+      content="All-in-One Business, GST/Non-GST Billing, Inventory, Payroll &amp; Accounting Suite. Free 14-day trial; plans from ₹149/month or ₹1,499/year."
+    />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://www.nexauratech.in/nexaura-one" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      :root {
+        --bg: #02050b;
+        --surface: #090f1e;
+        --surface-alt: #060b16;
+        --border: rgba(255, 255, 255, 0.09);
+        --text: #e2e8f0;
+        --bright: #ffffff;
+        --muted: #94a3b8;
+        --sky: #38bdf8;
+        --indigo: #818cf8;
+        --violet: #a855f7;
+        --fuchsia: #e879f9;
+        --emerald: #34d399;
+      }
+
+      *, *::before, *::after { box-sizing: border-box; }
+      html {
+        scroll-behavior: smooth;
+        background: var(--bg);
+        color: var(--text);
+        font-family: 'DM Sans', system-ui, -apple-system, sans-serif;
+        -webkit-font-smoothing: antialiased;
+      }
+      body {
+        margin: 0;
+        min-height: 100vh;
+        display: flex;
+        flex-direction: column;
+        background-color: var(--bg);
+        background-image:
+          radial-gradient(ellipse 58% 42% at 15% 0%, rgba(14, 165, 233, 0.2), transparent 65%),
+          radial-gradient(ellipse 54% 46% at 85% 6%, rgba(168, 85, 247, 0.22), transparent 65%),
+          radial-gradient(ellipse 46% 36% at 50% 60%, rgba(236, 72, 153, 0.1), transparent 72%);
+        line-height: 1.6;
+      }
+      a { color: var(--sky); text-decoration: none; transition: all 0.18s ease; }
+      a:hover { color: #7dd3fc; }
+      .brand-gradient {
+        background: linear-gradient(90deg, #38bdf8 0%, #818cf8 48%, #e879f9 100%);
+        -webkit-background-clip: text;
+        background-clip: text;
+        color: transparent;
+      }
+      .accent-bar {
+        height: 3px;
+        width: 100%;
+        background: linear-gradient(90deg, #0ea5e9, #6366f1, #a855f7, #ec4899);
+      }
+
+      /* Header */
+      .site-header {
+        position: sticky; top: 0; z-index: 40;
+        background: rgba(2, 5, 11, 0.88);
+        backdrop-filter: blur(14px);
+        -webkit-backdrop-filter: blur(14px);
+        border-bottom: 1px solid var(--border);
+      }
+      .header-inner {
+        max-width: 1200px; margin: 0 auto; padding: 0.9rem 1.25rem;
+        display: flex; align-items: center; justify-content: space-between; gap: 1rem; flex-wrap: wrap;
+      }
+      .brand-link { font-family: 'Plus Jakarta Sans', sans-serif; font-weight: 800; font-size: 1.2rem; letter-spacing: -0.02em; }
+      .top-nav { display: flex; align-items: center; gap: 0.3rem; flex-wrap: wrap; }
+      .top-nav a {
+        color: #cbd5e1; font-size: 0.85rem; font-weight: 500;
+        padding: 0.4rem 0.72rem; border-radius: 8px; border: 1px solid transparent; white-space: nowrap;
+      }
+      .top-nav a:hover { color: var(--bright); background: rgba(255, 255, 255, 0.05); }
+      .top-nav a.active {
+        color: var(--bright); background: rgba(56, 189, 248, 0.14); border-color: rgba(56, 189, 248, 0.4);
+      }
+      .top-nav a.home-btn { border-color: var(--border); background: rgba(255, 255, 255, 0.03); }
+
+      main { flex: 1; max-width: 1200px; width: 100%; margin: 0 auto; padding: 3.25rem 1.25rem 4.75rem; }
+
+      /* Hero */
+      .hero {
+        text-align: center;
+        max-width: 820px;
+        margin: 0 auto 3.5rem;
+      }
+      .eyebrow {
+        display: inline-flex; align-items: center; gap: 0.5rem;
+        font-family: 'JetBrains Mono', monospace; font-size: 0.76rem; font-weight: 500;
+        letter-spacing: 0.05em; text-transform: uppercase;
+        color: var(--emerald);
+        padding: 0.35rem 0.85rem; border-radius: 999px;
+        background: rgba(52, 211, 153, 0.1);
+        border: 1px solid rgba(52, 211, 153, 0.28);
+        margin-bottom: 1.15rem;
+      }
+      h1 {
+        font-family: 'Plus Jakarta Sans', sans-serif;
+        font-size: clamp(2.15rem, 5vw, 3.6rem);
+        font-weight: 800; letter-spacing: -0.03em; line-height: 1.1;
+        color: var(--bright); margin: 0 0 1rem;
+      }
+      .hero-sub {
+        font-size: clamp(1rem, 1.8vw, 1.15rem);
+        color: #cbd5e1; margin: 0 auto 1.85rem; max-width: 66ch;
+      }
+      .hero-cta-row {
+        display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 0.85rem;
+      }
+      .btn-primary {
+        display: inline-flex; align-items: center; justify-content: center; gap: 0.5rem;
+        min-height: 46px; padding: 0.7rem 1.55rem; border-radius: 10px;
+        font-size: 0.94rem; font-weight: 600; color: #ffffff;
+        background: linear-gradient(90deg, #0ea5e9, #4f46e5, #a855f7);
+        box-shadow: 0 10px 30px -8px rgba(124, 58, 237, 0.7);
+      }
+      .btn-primary:hover { color: #ffffff; transform: translateY(-1px); filter: brightness(1.08); }
+      .btn-secondary {
+        display: inline-flex; align-items: center; justify-content: center; gap: 0.5rem;
+        min-height: 46px; padding: 0.7rem 1.45rem; border-radius: 10px;
+        font-size: 0.94rem; font-weight: 600; color: #e2e8f0;
+        background: rgba(9, 15, 30, 0.9); border: 1px solid rgba(255, 255, 255, 0.16);
+      }
+      .btn-secondary:hover { color: #ffffff; border-color: rgba(56, 189, 248, 0.5); }
+
+      /* Section titles */
+      .section { margin-bottom: 4rem; scroll-margin-top: 5.5rem; }
+      .section-head { text-align: center; max-width: 720px; margin: 0 auto 2.25rem; }
+      .section-eyebrow {
+        font-family: 'JetBrains Mono', monospace; font-size: 0.75rem; font-weight: 500;
+        letter-spacing: 0.06em; text-transform: uppercase; color: var(--sky); margin: 0 0 0.5rem;
+      }
+      h2 {
+        font-family: 'Plus Jakarta Sans', sans-serif;
+        font-size: clamp(1.65rem, 3vw, 2.35rem);
+        font-weight: 800; letter-spacing: -0.02em; color: var(--bright); margin: 0 0 0.65rem;
+      }
+      .section-head p { margin: 0; color: var(--muted); font-size: 0.98rem; }
+
+      /* Features grid */
+      .features-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(255px, 1fr));
+        gap: 1.1rem;
+      }
+      .feature-card {
+        position: relative; overflow: hidden;
+        background: rgba(9, 15, 30, 0.92);
+        border: 1px solid var(--border);
+        border-radius: 14px;
+        padding: 1.35rem 1.4rem;
+      }
+      .feature-card::before {
+        content: ''; position: absolute; top: 0; left: 0; right: 0; height: 2px;
+        background: var(--accent, linear-gradient(90deg, #0ea5e9, #6366f1));
+      }
+      .feature-icon {
+        width: 40px; height: 40px; border-radius: 10px;
+        display: flex; align-items: center; justify-content: center;
+        background: rgba(56, 189, 248, 0.12); color: var(--sky);
+        margin-bottom: 0.9rem;
+      }
+      .feature-card h3 {
+        font-family: 'Plus Jakarta Sans', sans-serif;
+        font-size: 1.02rem; font-weight: 700; color: var(--bright); margin: 0 0 0.4rem;
+      }
+      .feature-card p { margin: 0; font-size: 0.9rem; color: #94a3b8; line-height: 1.55; }
+
+      /* Pricing grid */
+      .pricing-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(255px, 1fr));
+        gap: 1.25rem;
+        align-items: stretch;
+      }
+      .plan-card {
+        position: relative; overflow: hidden;
+        display: flex; flex-direction: column;
+        background: rgba(9, 15, 30, 0.94);
+        border: 1px solid var(--border);
+        border-radius: 18px;
+        padding: 1.75rem 1.5rem;
+      }
+      .plan-card::before {
+        content: ''; position: absolute; top: 0; left: 0; right: 0; height: 3px;
+        background: var(--accent, linear-gradient(90deg, #38bdf8, #6366f1));
+      }
+      .plan-card.popular {
+        border-color: rgba(168, 85, 247, 0.55);
+        background: linear-gradient(180deg, rgba(24, 18, 52, 0.96), rgba(9, 15, 30, 0.96));
+        box-shadow: 0 24px 60px -24px rgba(168, 85, 247, 0.48);
+      }
+      .popular-badge {
+        position: absolute; top: 1rem; right: 1rem;
+        font-family: 'JetBrains Mono', monospace; font-size: 0.68rem; font-weight: 600;
+        text-transform: uppercase; letter-spacing: 0.05em;
+        color: #ffffff; padding: 0.25rem 0.6rem; border-radius: 999px;
+        background: linear-gradient(90deg, #6366f1, #ec4899);
+      }
+      .plan-name {
+        font-family: 'Plus Jakarta Sans', sans-serif;
+        font-size: 1.25rem; font-weight: 800; color: var(--bright); margin: 0 0 0.25rem;
+      }
+      .plan-desc { font-size: 0.85rem; color: var(--muted); margin: 0 0 1.2rem; min-height: 2.6em; }
+      .price-block {
+        padding: 0.95rem 1rem; border-radius: 12px;
+        background: rgba(2, 5, 11, 0.72); border: 1px solid rgba(255, 255, 255, 0.07);
+        margin-bottom: 1.25rem;
+      }
+      .price-main {
+        font-family: 'Plus Jakarta Sans', sans-serif;
+        font-size: 2rem; font-weight: 800; color: var(--bright); line-height: 1.1;
+      }
+      .price-unit { font-size: 0.88rem; font-weight: 500; color: var(--muted); margin-left: 0.2rem; }
+      .price-alt {
+        margin-top: 0.35rem; font-family: 'JetBrains Mono', monospace;
+        font-size: 0.78rem; color: var(--emerald);
+      }
+      .plan-features {
+        list-style: none; padding: 0; margin: 0 0 1.5rem;
+        display: flex; flex-direction: column; gap: 0.58rem; flex: 1;
+      }
+      .plan-features li {
+        display: flex; align-items: flex-start; gap: 0.55rem;
+        font-size: 0.89rem; color: #cbd5e1; line-height: 1.45;
+      }
+      .check-icon { color: var(--emerald); flex-shrink: 0; margin-top: 2px; }
+      .plan-btn {
+        display: inline-flex; align-items: center; justify-content: center;
+        min-height: 44px; padding: 0.6rem 1.1rem; border-radius: 10px;
+        font-size: 0.88rem; font-weight: 600; color: #ffffff;
+        background: rgba(255, 255, 255, 0.08); border: 1px solid rgba(255, 255, 255, 0.14);
+      }
+      .plan-btn:hover { background: rgba(56, 189, 248, 0.2); border-color: rgba(56, 189, 248, 0.55); color: #ffffff; }
+      .plan-card.popular .plan-btn {
+        background: linear-gradient(90deg, #0ea5e9, #6366f1, #ec4899); border: none;
+      }
+
+      /* Payment terms card */
+      .payment-card {
+        position: relative; overflow: hidden;
+        background: rgba(9, 15, 30, 0.94);
+        border: 1px solid var(--border);
+        border-radius: 18px;
+        padding: 1.85rem;
+      }
+      .payment-card::before {
+        content: ''; position: absolute; top: 0; left: 0; right: 0; height: 3px;
+        background: linear-gradient(90deg, #34d399, #0ea5e9, #a855f7);
+      }
+      .payment-grid {
+        display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 1.25rem;
+        margin-top: 1.25rem;
+      }
+      .payment-item {
+        background: var(--surface-alt); border: 1px solid var(--border); border-radius: 12px;
+        padding: 1rem 1.1rem;
+      }
+      .payment-item h3 {
+        font-family: 'Plus Jakarta Sans', sans-serif; font-size: 0.95rem; font-weight: 700;
+        color: var(--bright); margin: 0 0 0.35rem;
+      }
+      .payment-item p { margin: 0; font-size: 0.86rem; color: #94a3b8; }
+
+      .policy-strip {
+        margin-top: 1.35rem; padding-top: 1.15rem; border-top: 1px solid var(--border);
+        display: flex; flex-wrap: wrap; gap: 0.65rem 1.4rem; font-size: 0.85rem; color: #cbd5e1;
+      }
+
+      /* Industry chips */
+      .industry-list {
+        display: flex; flex-wrap: wrap; justify-content: center; gap: 0.6rem;
+        margin-top: 1.5rem;
+      }
+      .industry-tag {
+        padding: 0.42rem 0.9rem; border-radius: 999px;
+        background: rgba(9, 15, 30, 0.9); border: 1px solid rgba(255, 255, 255, 0.11);
+        font-size: 0.84rem; color: #cbd5e1;
+      }
+
+      /* Footer */
+      footer {
+        border-top: 1px solid var(--border);
+        background: #02050b;
+        padding: 2rem 1.25rem;
+      }
+      .footer-inner {
+        max-width: 1200px; margin: 0 auto;
+        display: flex; flex-direction: column; align-items: center; gap: 0.9rem;
+        text-align: center; font-size: 0.82rem; color: var(--muted);
+      }
+      .footer-links {
+        display: flex; flex-wrap: wrap; justify-content: center; gap: 0.5rem 1.25rem;
+      }
+      .footer-links a { color: #cbd5e1; }
+      .footer-links a:hover { color: var(--sky); }
+
+      @media (max-width: 640px) {
+        main { padding: 2.25rem 1rem 3.5rem; }
+        .payment-card { padding: 1.35rem 1.15rem; }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="accent-bar" aria-hidden="true"></div>
+
+    <header class="site-header">
+      <div class="header-inner">
+        <a href="/" class="brand-link brand-gradient">Nexaura Tech</a>
+        <nav class="top-nav" aria-label="Primary navigation">
+          <a href="/nexaura-one" class="active" aria-current="page">Products</a>
+          <a href="/privacy-policy">Privacy Policy</a>
+          <a href="/terms">Terms</a>
+          <a href="/refund-policy">Refund Policy</a>
+          <a href="/contact">Contact Us</a>
+          <a href="/" class="home-btn">&larr; Home</a>
+        </nav>
+      </div>
+    </header>
+
+    <main>
+      <!-- Hero -->
+      <section class="hero">
+        <p class="eyebrow">Our Product · By Nexaura Tech</p>
+        <h1><span class="brand-gradient">Nexaura One</span></h1>
+        <p class="hero-sub">
+          All-in-One Business, GST / Non-GST Billing, Inventory, Payroll &amp; Accounting Suite
+          engineered by <strong>Nexaura Tech</strong> for modern Indian
+          businesses across desktop and mobile.
+        </p>
+        <div class="hero-cta-row">
+          <a href="#pricing" class="btn-primary">View Plans &amp; Pricing (INR)</a>
+          <a href="/contact" class="btn-secondary">Contact Sales &amp; Support</a>
+        </div>
+      </section>
+
+      <!-- Core Features -->
+      <section id="features" class="section">
+        <div class="section-head">
+          <p class="section-eyebrow">Built For Daily Operations</p>
+          <h2>Everything your business needs in one suite</h2>
+          <p>
+            Fast billing, compliant GST reporting, real-time stock control, staff payroll, and
+            multi-device cloud sync—ready for every industry.
+          </p>
+        </div>
+
+        <div class="features-grid">
+          <article class="feature-card" style="--accent: linear-gradient(90deg, #38bdf8, #3b82f6);">
+            <div class="feature-icon" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 2v20l2-1 2 1 2-1 2 1 2-1 2 1 2-1 2 1V2l-2 1-2-1-2 1-2-1-2 1-2-1-2 1Z"/><path d="M8 7h8"/><path d="M8 11h8"/><path d="M8 15h5"/></svg>
+            </div>
+            <h3>GST &amp; Non-GST POS Billing</h3>
+            <p>Quick counter checkout with tax-inclusive or exclusive rates, HSN/SAC support, discounts, and split payments.</p>
+          </article>
+
+          <article class="feature-card" style="--accent: linear-gradient(90deg, #818cf8, #6366f1);">
+            <div class="feature-icon" style="background: rgba(129,140,248,0.12); color: #818cf8;" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 6 2 18 2 18 9"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect width="12" height="8" x="6" y="14"/></svg>
+            </div>
+            <h3>Thermal / A4 Invoice Printing</h3>
+            <p>Print crisp 58mm/80mm thermal receipts or professional A4 GST tax invoices with custom logo and signed verification.</p>
+          </article>
+
+          <article class="feature-card" style="--accent: linear-gradient(90deg, #34d399, #06b6d4);">
+            <div class="feature-icon" style="background: rgba(52,211,153,0.12); color: #34d399;" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m7.5 4.27 9 5.15"/><path d="M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16Z"/><path d="m3.3 7 8.7 5 8.7-5"/><path d="M12 22V12"/></svg>
+            </div>
+            <h3>Inventory &amp; Stock Management</h3>
+            <p>Track SKU quantities, batches, low-stock alerts, purchase entries, supplier balances, and stock valuation live.</p>
+          </article>
+
+          <article class="feature-card" style="--accent: linear-gradient(90deg, #a855f7, #ec4899);">
+            <div class="feature-icon" style="background: rgba(168,85,247,0.12); color: #c084fc;" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" x2="12" y1="20" y2="10"/><line x1="18" x2="18" y1="20" y2="4"/><line x1="6" x2="6" y1="20" y2="16"/></svg>
+            </div>
+            <h3>All Types of GST Reports &amp; Filings</h3>
+            <p>Complete GST support including GSTR-1, GSTR-2A/2B, GSTR-3B, GSTR-4, GSTR-9, E-Way Bill, E-Invoicing, B2B/B2C registers, and HSN/SAC summaries.</p>
+          </article>
+
+          <article class="feature-card" style="--accent: linear-gradient(90deg, #22d3ee, #38bdf8);">
+            <div class="feature-icon" style="background: rgba(34,211,238,0.12); color: #22d3ee;" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+            </div>
+            <h3>Customer &amp; Expense Tracking</h3>
+            <p>Maintain party ledgers, credit reminders, daily cash flow, operating expenses, and profit-and-loss visibility.</p>
+          </article>
+
+          <article class="feature-card" style="--accent: linear-gradient(90deg, #f472b6, #fb7185);">
+            <div class="feature-icon" style="background: rgba(244,114,182,0.12); color: #f472b6;" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="18" height="18" x="3" y="4" rx="2"/><line x1="16" x2="16" y1="2" y2="6"/><line x1="8" x2="8" y1="2" y2="6"/><line x1="3" x2="21" y1="10" y2="10"/><path d="m9 16 2 2 4-4"/></svg>
+            </div>
+            <h3>Employee Attendance &amp; Payroll</h3>
+            <p>Manage staff shifts, daily attendance logs, salary advances, deductions, and monthly payslip generation.</p>
+          </article>
+
+          <article class="feature-card" style="--accent: linear-gradient(90deg, #60a5fa, #a855f7);">
+            <div class="feature-icon" style="background: rgba(96,165,250,0.12); color: #60a5fa;" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9Z"/></svg>
+            </div>
+            <h3>Multi-Device Cloud Sync</h3>
+            <p>Access your strictly isolated business workspace seamlessly across mobile and desktop with secure cloud backups.</p>
+          </article>
+
+          <article class="feature-card" style="--accent: linear-gradient(90deg, #10b981, #38bdf8);">
+            <div class="feature-icon" style="background: rgba(16,185,129,0.12); color: #34d399;" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9h18v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V9Z"/><path d="m3 9 2.45-4.9A2 2 0 0 1 7.24 3h9.52a2 2 0 0 1 1.8 1.1L21 9"/><path d="M12 3v6"/></svg>
+            </div>
+            <h3>Industry Packs</h3>
+            <p>Pre-configured workflows tailored for Retail, Travels, Salon, Restaurant, Repair Shops, Wholesale, and Service Businesses.</p>
+          </article>
+        </div>
+
+        <div class="industry-list" aria-label="Supported industry packs">
+          <span class="industry-tag">Retail &amp; Supermarkets</span>
+          <span class="industry-tag">Travels &amp; Fleet</span>
+          <span class="industry-tag">Salons &amp; Wellness</span>
+          <span class="industry-tag">Restaurants &amp; Cafes</span>
+          <span class="industry-tag">Mobile &amp; Appliance Repair</span>
+          <span class="industry-tag">Wholesale &amp; Distribution</span>
+        </div>
+      </section>
+
+      <!-- Official Pricing Plans (INR) -->
+      <section id="pricing" class="section">
+        <div class="section-head">
+          <p class="section-eyebrow">Official Subscription Plans (INR ₹)</p>
+          <h2>Simple, transparent pricing</h2>
+          <p>
+            Start with a 14-day free trial. Upgrade anytime to a monthly (30-day) or yearly
+            (365-day) plan paid securely via Razorpay.
+          </p>
+        </div>
+
+        <div class="pricing-grid">
+          <!-- Free Trial -->
+          <article class="plan-card" style="--accent: linear-gradient(90deg, #94a3b8, #38bdf8);">
+            <h3 class="plan-name">Free Trial</h3>
+            <p class="plan-desc">Explore Nexaura One with zero upfront commitment.</p>
+            <div class="price-block">
+              <div class="price-main">₹0<span class="price-unit">/ 14 days</span></div>
+              <div class="price-alt">14 days free access · No card required</div>
+            </div>
+            <ul class="plan-features">
+              <li><span class="check-icon" aria-hidden="true">&#10003;</span><span>Full trial access to explore core billing workflows</span></li>
+              <li><span class="check-icon" aria-hidden="true">&#10003;</span><span>Sample &amp; live invoice creation</span></li>
+              <li><span class="check-icon" aria-hidden="true">&#10003;</span><span>Inventory, customer &amp; expense tracking</span></li>
+              <li><span class="check-icon" aria-hidden="true">&#10003;</span><span>Guided onboarding support</span></li>
+            </ul>
+            <a href="/contact" class="plan-btn">Start Free Trial</a>
+          </article>
+
+          <!-- Basic Plan -->
+          <article class="plan-card" style="--accent: linear-gradient(90deg, #38bdf8, #3b82f6);">
+            <h3 class="plan-name">Basic Plan</h3>
+            <p class="plan-desc">Ideal for small shops &amp; non-GST daily billing.</p>
+            <div class="price-block">
+              <div class="price-main">₹149<span class="price-unit">/ month</span></div>
+              <div class="price-alt">or ₹1,499 / year (365 days)</div>
+            </div>
+            <ul class="plan-features">
+              <li><span class="check-icon" aria-hidden="true">&#10003;</span><span>Non-GST &amp; Core POS Billing</span></li>
+              <li><span class="check-icon" aria-hidden="true">&#10003;</span><span>Thermal &amp; A4 invoice printing</span></li>
+              <li><span class="check-icon" aria-hidden="true">&#10003;</span><span>Inventory &amp; stock management</span></li>
+              <li><span class="check-icon" aria-hidden="true">&#10003;</span><span>Expense &amp; customer ledger management</span></li>
+              <li><span class="check-icon" aria-hidden="true">&#10003;</span><span>Standard email &amp; phone support</span></li>
+            </ul>
+            <a href="/contact" class="plan-btn">Get Basic Plan</a>
+          </article>
+
+          <!-- Pro Plan -->
+          <article class="plan-card popular" style="--accent: linear-gradient(90deg, #6366f1, #a855f7, #ec4899);">
+            <span class="popular-badge">Popular</span>
+            <h3 class="plan-name">Pro Plan</h3>
+            <p class="plan-desc">Complete GST billing, reporting &amp; staff payroll suite.</p>
+            <div class="price-block">
+              <div class="price-main">₹199<span class="price-unit">/ month</span></div>
+              <div class="price-alt">or ₹1,999 / year (365 days)</div>
+            </div>
+            <ul class="plan-features">
+              <li><span class="check-icon" aria-hidden="true">&#10003;</span><span>Everything in Basic Plan</span></li>
+              <li><span class="check-icon" aria-hidden="true">&#10003;</span><span>Full GST Billing (CGST / SGST / IGST)</span></li>
+              <li><span class="check-icon" aria-hidden="true">&#10003;</span><span>All Types of GST Reports (GSTR-1, 2A/2B, 3B, 4, 9 &amp; HSN/SAC)</span></li>
+              <li><span class="check-icon" aria-hidden="true">&#10003;</span><span>Employee Attendance &amp; Payroll</span></li>
+              <li><span class="check-icon" aria-hidden="true">&#10003;</span><span>Multi-Device Access &amp; Priority Support</span></li>
+            </ul>
+            <a href="/contact" class="plan-btn">Get Pro Plan</a>
+          </article>
+
+          <!-- Ultra Pro Plan -->
+          <article class="plan-card" style="--accent: linear-gradient(90deg, #a855f7, #ec4899, #f59e0b);">
+            <h3 class="plan-name">Ultra Pro Plan</h3>
+            <p class="plan-desc">Cloud backups, compliance &amp; smart business automation.</p>
+            <div class="price-block">
+              <div class="price-main">₹249<span class="price-unit">/ month</span></div>
+              <div class="price-alt">or ₹2,499 / year (365 days)</div>
+            </div>
+            <ul class="plan-features">
+              <li><span class="check-icon" aria-hidden="true">&#10003;</span><span>All Pro Plan Features Included</span></li>
+              <li><span class="check-icon" aria-hidden="true">&#10003;</span><span>Hybrid Cloud Sync across devices</span></li>
+              <li><span class="check-icon" aria-hidden="true">&#10003;</span><span>Automated Cloud Backups</span></li>
+              <li><span class="check-icon" aria-hidden="true">&#10003;</span><span>Advanced GST Compliance tools</span></li>
+              <li><span class="check-icon" aria-hidden="true">&#10003;</span><span>AI Business Assistant</span></li>
+            </ul>
+            <a href="/contact" class="plan-btn">Get Ultra Pro Plan</a>
+          </article>
+        </div>
+      </section>
+
+      <!-- Payment Terms & Security -->
+      <section id="payment-terms" class="section" style="margin-bottom: 1rem;">
+        <div class="payment-card">
+          <p class="section-eyebrow" style="margin-bottom: 0.4rem;">Payment &amp; Billing Terms</p>
+          <h2 style="font-size: 1.5rem; margin-bottom: 0.5rem;">Secure Indian Rupee (INR) payments via Razorpay</h2>
+          <p style="margin: 0; color: #cbd5e1; font-size: 0.96rem;">
+            Payments for Nexaura One subscriptions are processed securely in INR (₹) via
+            <strong>Razorpay</strong>. Subscriptions activate immediately upon verified payment
+            and remain active for the purchased billing period (<strong>30 days</strong> for
+            monthly plans or <strong>365 days</strong> for yearly plans).
+          </p>
+
+          <div class="payment-grid">
+            <div class="payment-item">
+              <h3>Supported Payment Methods</h3>
+              <p>UPI (GPay, PhonePe, Paytm), Debit &amp; Credit Cards (Visa, Mastercard, RuPay), and Net Banking.</p>
+            </div>
+            <div class="payment-item">
+              <h3>Instant Activation</h3>
+              <p>Verified Razorpay transactions unlock your selected plan automatically for the full 30-day or 365-day term.</p>
+            </div>
+            <div class="payment-item">
+              <h3>Cancel Anytime</h3>
+              <p>Stop renewing anytime from the app. Duplicate or failed-activation payments are refunded 100% within 5–7 business days.</p>
+            </div>
+          </div>
+
+          <div class="policy-strip">
+            <span>Sold &amp; operated by <strong>Nexaura Tech</strong></span>
+            <span>·</span>
+            <a href="/refund-policy">Refund &amp; Cancellation Policy</a>
+            <span>·</span>
+            <a href="/terms">Terms &amp; Conditions</a>
+            <span>·</span>
+            <a href="/privacy-policy">Privacy Policy</a>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <div class="footer-inner">
+        <div class="footer-links">
+          <a href="/nexaura-one">Nexaura One</a>
+          <a href="/privacy-policy">Privacy Policy</a>
+          <a href="/terms">Terms &amp; Conditions</a>
+          <a href="/refund-policy">Refund &amp; Cancellation Policy</a>
+          <a href="/contact">Contact Us</a>
+        </div>
+        <p style="margin: 0;">&copy; 2026 Nexaura Tech. All Rights Reserved.</p>
+      </div>
+    </footer>
+  </body>
+</html>

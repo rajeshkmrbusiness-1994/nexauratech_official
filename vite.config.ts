@@ -25,10 +25,9 @@ export default defineConfig(() => {
           if (fs.existsSync(distDir) && fs.existsSync(srcAssets)) {
             fs.cpSync(srcAssets, distAssets, {recursive: true, force: true});
           }
-          // Duplicate static legal pages as extensionless .html files so GitHub Pages
-          // returns HTTP 200 OK directly for /privacy-policy, /terms, and /copyright
-          // without issuing a 301 redirect.
-          for (const route of ['privacy-policy', 'terms', 'copyright']) {
+          // Duplicate static product & legal pages as extensionless .html files so GitHub Pages
+          // returns HTTP 200 OK directly without issuing a 301 redirect.
+          for (const route of ['nexaura-one', 'privacy-policy', 'terms', 'refund-policy', 'contact', 'copyright']) {
             const nestedHtml = path.join(distDir, route, 'index.html');
             const flatHtml = path.join(distDir, `${route}.html`);
             if (fs.existsSync(nestedHtml)) {
@@ -41,7 +40,17 @@ export default defineConfig(() => {
         name: 'serve-static-legal-pages-dev',
         apply: 'serve',
         configureServer(server) {
-          const legalRoutes = new Set(['/privacy-policy', '/privacy-policy/', '/terms', '/terms/', '/copyright', '/copyright/']);
+          const staticRoutes = [
+            'nexaura-one',
+            'privacy-policy',
+            'terms',
+            'refund-policy',
+            'contact',
+            'copyright',
+          ];
+          const legalRoutes = new Set(
+            staticRoutes.flatMap((slug) => [`/${slug}`, `/${slug}/`])
+          );
           server.middlewares.use((req, res, next) => {
             const reqPath = (req.url || '').split('?')[0];
             if (legalRoutes.has(reqPath)) {

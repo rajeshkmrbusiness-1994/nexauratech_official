@@ -40,6 +40,12 @@ export function Footer(_props: FooterProps) {
             <a href="#top" className="hover:text-white transition-colors">
               Home
             </a>
+            <a
+              href="/nexaura-one"
+              className="text-sky-300 hover:text-white font-medium transition-colors"
+            >
+              Nexaura One
+            </a>
             <a href="#about" className="hover:text-white transition-colors">
               Mission
             </a>
@@ -52,7 +58,7 @@ export function Footer(_props: FooterProps) {
             <a href="#templates" className="hover:text-white transition-colors">
               Templates
             </a>
-            <a href="#contact" className="hover:text-white transition-colors">
+            <a href="/contact" className="hover:text-white transition-colors">
               Contact
             </a>
           </nav>
@@ -107,6 +113,15 @@ export function Footer(_props: FooterProps) {
           </span>
           <div className="flex flex-wrap items-center justify-center gap-x-3.5 gap-y-1.5">
             <a
+              href="/nexaura-one"
+              className="text-sky-300 hover:text-sky-200 underline underline-offset-4 decoration-sky-500/50 hover:decoration-sky-300 transition-colors"
+            >
+              Nexaura One
+            </a>
+            <span aria-hidden="true" className="text-slate-700">
+              ·
+            </span>
+            <a
               href="/privacy-policy"
               className="text-slate-400 hover:text-sky-400 underline underline-offset-4 decoration-slate-700 hover:decoration-sky-400/60 transition-colors"
             >
@@ -119,16 +134,25 @@ export function Footer(_props: FooterProps) {
               href="/terms"
               className="text-slate-400 hover:text-sky-400 underline underline-offset-4 decoration-slate-700 hover:decoration-sky-400/60 transition-colors"
             >
-              Terms
+              Terms &amp; Conditions
             </a>
             <span aria-hidden="true" className="text-slate-700">
               ·
             </span>
             <a
-              href="/copyright"
+              href="/refund-policy"
               className="text-slate-400 hover:text-sky-400 underline underline-offset-4 decoration-slate-700 hover:decoration-sky-400/60 transition-colors"
             >
-              Copyright
+              Refund &amp; Cancellation Policy
+            </a>
+            <span aria-hidden="true" className="text-slate-700">
+              ·
+            </span>
+            <a
+              href="/contact"
+              className="text-slate-400 hover:text-sky-400 underline underline-offset-4 decoration-slate-700 hover:decoration-sky-400/60 transition-colors"
+            >
+              Contact Us
             </a>
           </div>
         </div>
