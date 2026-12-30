@@ -1,6 +1,7 @@
 import { Mail, Phone } from 'lucide-react';
 import { COMPANY_INFO, SOCIAL_LINKS } from '../data/siteData';
 import { SocialIcon, SOCIAL_PLATFORM_STYLES } from './SocialIcons';
+import { DunsSealEmblem } from './TrustSealsBadge';
 
 interface FooterProps {
   onOpenPrivacy?: () => void;
@@ -31,6 +32,22 @@ export function Footer(_props: FooterProps) {
             <p className="font-mono text-xs text-slate-500 tabular-nums">
               GSTIN: {COMPANY_INFO.gstin}
             </p>
+            <div className="pt-1 flex justify-center md:justify-start">
+              <div
+                aria-label={`D-U-N-S Registered Number ${COMPANY_INFO.duns}`}
+                className="inline-flex items-center gap-2.5 px-3 py-1.5 rounded-xl bg-[#071226] border border-sky-400/25 shadow-[0_0_20px_-8px_rgba(56,189,248,0.45)]"
+              >
+                <DunsSealEmblem className="w-11 h-10 shrink-0" />
+                <div className="flex flex-col leading-tight text-left">
+                  <span className="text-[10px] font-semibold uppercase tracking-wider text-sky-300">
+                    D-U-N-S<sup className="text-[7px] ml-0.5">&reg;</sup> Registered
+                  </span>
+                  <span className="font-mono text-xs font-semibold text-white tabular-nums tracking-wide">
+                    {COMPANY_INFO.duns}
+                  </span>
+                </div>
+              </div>
+            </div>
           </div>
 
           <nav

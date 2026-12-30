@@ -48,6 +48,7 @@ export interface BusinessTemplate {
 export const COMPANY_INFO = {
   name: 'Nexaura Tech',
   gstin: '33CIQPR2748E1ZZ',
+  duns: '310815895',
   primaryEmail: 'nexauratech.team@gmail.com',
   email: 'info@nexauratech.in',
   inquiryEmails: ['nexauratech.team@gmail.com', 'info@nexauratech.in'],

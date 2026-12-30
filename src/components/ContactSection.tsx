@@ -13,6 +13,7 @@ import {
 } from 'lucide-react';
 import { COMPANY_INFO, SOCIAL_LINKS } from '../data/siteData';
 import { SocialIcon, SOCIAL_PLATFORM_STYLES } from './SocialIcons';
+import { TrustSealsStrip } from './TrustSealsBadge';
 import { handleSpotlightMove } from '../utils/spotlight';
 
 interface ContactSectionProps {
@@ -393,10 +394,11 @@ export function ContactSection({
             </div>
           </div>
 
-          {/* Right column: Sleek Dark Obsidian Validated Contact Form */}
+          {/* Right column: Validated Contact Form + Matched Trust Seals Strip */}
+          <div className="lg:col-span-7 flex flex-col gap-5">
           <div
             onPointerMove={handleSpotlightMove}
-            className="spotlight-card spotlight-border lg:col-span-7 bg-[#090F1E]/95 backdrop-blur-xl border border-white/[0.08] rounded-2xl p-6 sm:p-9 shadow-[0_32px_80px_-28px_rgba(37,99,235,0.38)]"
+            className="spotlight-card spotlight-border bg-[#090F1E]/95 backdrop-blur-xl border border-white/[0.08] rounded-2xl p-6 sm:p-9 shadow-[0_32px_80px_-28px_rgba(37,99,235,0.38)]"
           >
             <div className="relative z-10">
             {submittedRef ? (
@@ -678,6 +680,9 @@ export function ContactSection({
               </form>
             )}
             </div>
+          </div>
+
+          <TrustSealsStrip />
           </div>
         </div>
       </div>
