@@ -1,5 +1,13 @@
 export type ServiceGroup = 'all' | 'testing' | 'development';
 export type TemplateCategory = 'all' | 'corporate' | 'ecommerce' | 'healthcare' | 'realestate' | 'mobile';
+export type SeasonalTheme = 'default' | 'new-year-2027';
+
+/**
+ * Seasonal hero animation toggle.
+ * Set back to 'default' after New Year to restore the original
+ * 3D particle wave & orbital-ring hero animation verbatim.
+ */
+export const SEASONAL_THEME: SeasonalTheme = 'new-year-2027';
 
 export interface HeroSlide {
   id: string;

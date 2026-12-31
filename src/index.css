@@ -252,6 +252,106 @@ input[type="range"].nexaura-slider::-moz-range-thumb {
   box-shadow: 0 0 0 4px rgba(37, 99, 235, 0.25);
 }
 
+/* New Year 2027 Google-Doodle celebratory accents (compositor-only) */
+.text-newyear-gradient {
+  background-image: linear-gradient(
+    110deg,
+    #fde68a 0%,
+    #f59e0b 24%,
+    #7dd3fc 50%,
+    #c084fc 76%,
+    #f472b6 90%,
+    #fde68a 100%
+  );
+  background-size: 240% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.text-newyear-gold {
+  background-image: linear-gradient(
+    160deg,
+    #fff7d6 0%,
+    #fde68a 38%,
+    #f59e0b 78%,
+    #fb923c 100%
+  );
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.text-newyear-aurora {
+  background-image: linear-gradient(
+    160deg,
+    #e0f2fe 0%,
+    #7dd3fc 36%,
+    #c084fc 72%,
+    #f472b6 100%
+  );
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+@keyframes nyShimmer {
+  0% {
+    background-position: 0% 50%;
+  }
+  100% {
+    background-position: 240% 50%;
+  }
+}
+
+@keyframes nyFloatSlow {
+  0%, 100% {
+    transform: translate3d(0, 0, 0);
+  }
+  50% {
+    transform: translate3d(0, -6px, 0);
+  }
+}
+
+@keyframes nyFloatOffset {
+  0%, 100% {
+    transform: translate3d(0, -4px, 0);
+  }
+  50% {
+    transform: translate3d(0, 5px, 0);
+  }
+}
+
+@keyframes nyTwinkle {
+  0%, 100% {
+    opacity: 0.45;
+    transform: scale(0.86) rotate(0deg);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.14) rotate(12deg);
+  }
+}
+
+.animate-ny-shimmer {
+  animation: nyShimmer 7s linear infinite;
+}
+
+.animate-ny-float {
+  animation: nyFloatSlow 4.8s ease-in-out infinite;
+  will-change: transform;
+}
+
+.animate-ny-float-offset {
+  animation: nyFloatOffset 5.2s ease-in-out infinite;
+  will-change: transform;
+}
+
+.animate-ny-twinkle {
+  animation: nyTwinkle 3.2s ease-in-out infinite;
+  will-change: transform, opacity;
+}
+
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
@@ -261,7 +361,11 @@ input[type="range"].nexaura-slider::-moz-range-thumb {
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
   }
-  .animate-marquee {
+  .animate-marquee,
+  .animate-ny-shimmer,
+  .animate-ny-float,
+  .animate-ny-float-offset,
+  .animate-ny-twinkle {
     animation: none;
   }
 }

@@ -1,12 +1,17 @@
-import { useEffect, useState, type KeyboardEvent } from 'react';
+import { useEffect, useRef, useState, type KeyboardEvent, type MouseEvent } from 'react';
 import { ArrowRight, ChevronLeft, ChevronRight, Pause, Play } from 'lucide-react';
 import {
   COMPANY_INFO,
   HERO_SLIDES,
   QUICK_TRUST_STRIP,
+  SEASONAL_THEME,
   type HeroSlide,
 } from '../data/siteData';
 import { HeroTechBackdrop3D } from './HeroTechBackdrop3D';
+import {
+  HeroNewYearBackdrop2027,
+  type HeroNewYearBackdropHandle,
+} from './HeroNewYearBackdrop2027';
 import { ResilientImage } from './ResilientImage';
 
 interface HeroCarouselProps {
@@ -33,10 +38,30 @@ const TOOL_MARQUEE_ITEMS = [
   'iOS & Android QA',
 ];
 
+function DoodleStar({
+  className,
+  color,
+}: {
+  className: string;
+  color: string;
+}) {
+  return (
+    <svg
+      viewBox="0 0 24 24"
+      fill={color}
+      aria-hidden="true"
+      className={className}
+    >
+      <path d="M12 1.5l2.45 7.05L21.5 11l-7.05 2.45L12 20.5l-2.45-7.05L2.5 11l7.05-2.45L12 1.5z" />
+    </svg>
+  );
+}
+
 export function HeroCarousel({ onSlideCta }: HeroCarouselProps) {
   const [activeIndex, setActiveIndex] = useState(0);
   const [hovered, setHovered] = useState(false);
   const [userPaused, setUserPaused] = useState(false);
+  const newYearBackdropRef = useRef<HeroNewYearBackdropHandle | null>(null);
 
   const isPaused = hovered || userPaused;
   const total = HERO_SLIDES.length;
@@ -62,43 +87,155 @@ export function HeroCarousel({ onSlideCta }: HeroCarouselProps) {
     if (e.key === 'ArrowRight') goNext();
   };
 
+  const handleNewYearStageClick = (e: MouseEvent<HTMLDivElement>) => {
+    newYearBackdropRef.current?.launchBurstAt(e.clientX, e.clientY);
+  };
+
   return (
     <section id="top" className="bg-[#000000] text-white border-b border-slate-800/80">
-      {/* Grand Centered Company Logo Stage over Live 3D Particle Horizon */}
-      <div className="relative overflow-hidden border-b border-slate-900 min-h-[300px] sm:min-h-[360px] lg:min-h-[410px] flex items-center justify-center">
-        <HeroTechBackdrop3D />
-
-        {/* Vibrant cyan-violet-fuchsia aurora bloom keeping live 3D waves visible behind the transparent logo */}
+      {SEASONAL_THEME === 'new-year-2027' ? (
+        /* Seasonal Google-Doodle-style New Year 2027 Celebration Stage */
         <div
-          aria-hidden="true"
-          className="pointer-events-none absolute inset-0"
-          style={{
-            background:
-              'radial-gradient(ellipse 46% 62% at 22% 45%, rgba(14, 165, 233, 0.24) 0%, transparent 65%), radial-gradient(ellipse 46% 62% at 78% 45%, rgba(192, 38, 211, 0.22) 0%, transparent 65%), radial-gradient(ellipse 74% 76% at 50% 48%, rgba(56, 189, 248, 0.1) 0%, rgba(139, 92, 246, 0.08) 42%, rgba(0, 0, 0, 0.55) 85%, rgba(0, 0, 0, 0.88) 100%)',
-          }}
-        />
+          onClick={handleNewYearStageClick}
+          className="relative overflow-hidden border-b border-slate-900 min-h-[340px] sm:min-h-[390px] lg:min-h-[430px] flex items-center justify-center cursor-pointer select-none"
+          title="Click anywhere to launch fireworks"
+        >
+          <HeroNewYearBackdrop2027 ref={newYearBackdropRef} />
 
-        <div className="relative z-10 max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-12 flex flex-col items-center text-center">
-          <img
-            src={COMPANY_INFO.logo}
-            alt="Nexaura Tech Official Logo"
-            referrerPolicy="no-referrer"
-            className="h-44 sm:h-56 lg:h-64 w-auto object-contain select-none drop-shadow-[0_0_32px_rgba(56,189,248,0.22)]"
+          {/* Soft golden-aurora vignette framing the centered transparent Nexaura Tech logo */}
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute inset-0"
+            style={{
+              background:
+                'radial-gradient(ellipse 38% 58% at 50% 50%, rgba(253, 230, 138, 0.09) 0%, rgba(139, 92, 246, 0.08) 44%, rgba(0, 0, 0, 0.42) 82%, rgba(0, 0, 0, 0.82) 100%)',
+            }}
           />
 
-          <p className="mt-4 text-xs sm:text-sm font-medium tracking-wide text-slate-200">
-            All Types of Software Testing
-            <span aria-hidden="true" className="mx-2.5 text-sky-400/75">
-              ·
-            </span>
-            Website Development
-            <span aria-hidden="true" className="mx-2.5 text-violet-400/75">
-              ·
-            </span>
-            Mobile App Development
-          </p>
+          <div className="relative z-10 max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-9 sm:py-11 flex flex-col items-center text-center">
+            {/* Festive Doodle Greeting Eyebrow */}
+            <div className="flex items-center justify-center gap-3 mb-2 sm:mb-3">
+              <DoodleStar
+                color="#fde68a"
+                className="w-4 h-4 sm:w-5 sm:h-5 animate-ny-twinkle"
+              />
+              <span className="font-display text-sm sm:text-base lg:text-lg font-bold tracking-[0.14em] text-newyear-gradient animate-ny-shimmer">
+                Happy New Year
+              </span>
+              <DoodleStar
+                color="#7dd3fc"
+                className="w-4 h-4 sm:w-5 sm:h-5 animate-ny-twinkle [animation-delay:1.1s]"
+              />
+            </div>
+
+            {/* Mobile Year Numeral Row */}
+            <div className="sm:hidden font-display text-3xl font-extrabold tracking-tight leading-none mb-2 flex items-center gap-1 tabular-nums">
+              <span className="text-newyear-gold drop-shadow-[0_0_20px_rgba(245,158,11,0.45)]">
+                20
+              </span>
+              <span className="text-newyear-aurora drop-shadow-[0_0_20px_rgba(125,211,252,0.45)]">
+                27
+              </span>
+            </div>
+
+            {/* Google-Doodle Centerpiece: "20" [Transparent Nexaura Tech Logo] "27" */}
+            <div className="flex items-center justify-center gap-4 sm:gap-8 lg:gap-12">
+              <span
+                aria-hidden="true"
+                className="hidden sm:inline-block font-display font-extrabold tracking-tight leading-none tabular-nums text-newyear-gold animate-ny-float select-none drop-shadow-[0_0_28px_rgba(245,158,11,0.4)]"
+                style={{ fontSize: 'clamp(3.25rem, 6.2vw, 5.25rem)' }}
+              >
+                20
+              </span>
+
+              <div className="relative flex items-center justify-center">
+                <DoodleStar
+                  color="#f472b6"
+                  className="hidden md:block absolute -top-2 -left-4 w-3.5 h-3.5 animate-ny-twinkle [animation-delay:0.5s]"
+                />
+                <DoodleStar
+                  color="#fde68a"
+                  className="hidden md:block absolute -bottom-1 -right-3 w-3.5 h-3.5 animate-ny-twinkle [animation-delay:1.8s]"
+                />
+                <img
+                  src={COMPANY_INFO.logo}
+                  alt="Nexaura Tech Official Logo — Happy New Year 2027"
+                  referrerPolicy="no-referrer"
+                  draggable={false}
+                  className="h-44 sm:h-52 lg:h-60 w-auto object-contain select-none drop-shadow-[0_0_34px_rgba(253,230,138,0.28)]"
+                />
+              </div>
+
+              <span
+                aria-hidden="true"
+                className="hidden sm:inline-block font-display font-extrabold tracking-tight leading-none tabular-nums text-newyear-aurora animate-ny-float-offset select-none drop-shadow-[0_0_28px_rgba(125,211,252,0.42)]"
+                style={{ fontSize: 'clamp(3.25rem, 6.2vw, 5.25rem)' }}
+              >
+                27
+              </span>
+            </div>
+
+            <p className="mt-4 text-xs sm:text-sm font-medium tracking-wide text-slate-100">
+              All Types of Software Testing
+              <span aria-hidden="true" className="mx-2.5 text-amber-300/80">
+                ·
+              </span>
+              Website Development
+              <span aria-hidden="true" className="mx-2.5 text-sky-300/80">
+                ·
+              </span>
+              Mobile App Development
+            </p>
+
+            <button
+              type="button"
+              onClick={(e) => {
+                e.stopPropagation();
+                newYearBackdropRef.current?.launchCelebrationSalvo();
+              }}
+              className="mt-3 text-xs font-medium text-amber-200/85 hover:text-amber-100 transition-colors cursor-pointer underline underline-offset-4 decoration-amber-300/35 hover:decoration-amber-200/80"
+            >
+              Tap anywhere for fireworks
+            </button>
+          </div>
         </div>
-      </div>
+      ) : (
+        /* Original Saved Hero Stage — Restored verbatim when SEASONAL_THEME === 'default' */
+        <div className="relative overflow-hidden border-b border-slate-900 min-h-[300px] sm:min-h-[360px] lg:min-h-[410px] flex items-center justify-center">
+          <HeroTechBackdrop3D />
+
+          {/* Vibrant cyan-violet-fuchsia aurora bloom keeping live 3D waves visible behind the transparent logo */}
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute inset-0"
+            style={{
+              background:
+                'radial-gradient(ellipse 46% 62% at 22% 45%, rgba(14, 165, 233, 0.24) 0%, transparent 65%), radial-gradient(ellipse 46% 62% at 78% 45%, rgba(192, 38, 211, 0.22) 0%, transparent 65%), radial-gradient(ellipse 74% 76% at 50% 48%, rgba(56, 189, 248, 0.1) 0%, rgba(139, 92, 246, 0.08) 42%, rgba(0, 0, 0, 0.55) 85%, rgba(0, 0, 0, 0.88) 100%)',
+            }}
+          />
+
+          <div className="relative z-10 max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-12 flex flex-col items-center text-center">
+            <img
+              src={COMPANY_INFO.logo}
+              alt="Nexaura Tech Official Logo"
+              referrerPolicy="no-referrer"
+              className="h-44 sm:h-56 lg:h-64 w-auto object-contain select-none drop-shadow-[0_0_32px_rgba(56,189,248,0.22)]"
+            />
+
+            <p className="mt-4 text-xs sm:text-sm font-medium tracking-wide text-slate-200">
+              All Types of Software Testing
+              <span aria-hidden="true" className="mx-2.5 text-sky-400/75">
+                ·
+              </span>
+              Website Development
+              <span aria-hidden="true" className="mx-2.5 text-violet-400/75">
+                ·
+              </span>
+              Mobile App Development
+            </p>
+          </div>
+        </div>
+      )}
 
       {/* Full-Bleed Software Engineering Visual Carousel */}
       <div
